@@ -17,6 +17,10 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .giro.quieta{animation:sello .34s cubic-bezier(.3,1.5,.5,1)}@keyframes sello{from{transform:scale(1.55) rotate(-9deg);opacity:.3}70%{transform:scale(.95) rotate(1deg);opacity:1}}
 .velo:not([hidden]) .carta{animation:carta .3s ease-out}@keyframes carta{from{transform:translateY(16px) scale(.97);opacity:0}}
 .mini.salto{animation:salto .5s ease-out}@keyframes salto{40%{transform:scale(1.09) rotate(-2deg)}}
+.buscador{position:relative;display:flex;align-items:center;margin-bottom:6px}.buscador svg{position:absolute;left:13px;width:26px;height:26px;pointer-events:none}
+.buscador input{appearance:none;width:100%;min-height:54px;margin:0;padding:4px 52px 4px 50px;background:#fdf5df;color:var(--tinta);border:2px solid var(--tinta);border-radius:4px;outline-offset:2px;box-shadow:inset 0 0 0 3px #fdf5df,inset 0 0 0 4.5px var(--oro);font:700 20px Almendra,serif}.buscador input::placeholder{color:#6d5638;font-weight:400;opacity:1}.buscador input::-webkit-search-cancel-button{display:none}
+.buscador button{position:absolute;right:4px;width:46px;height:46px;background:none;border:0;font:700 28px/1 Alegreya,serif;cursor:pointer}
+.caps .cap.primera{border-top:0}.sinjuego{padding-block:22px 26px;text-align:center;font-size:19px}.sinjuego .boton{margin-top:12px}.solo-oir{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .compartir{display:inline-flex;align-items:center;text-decoration:none}
 .menu{width:min(100% - 24px,520px);max-height:calc(100% - 32px);margin:auto;padding:0;background:var(--perg);color:var(--tinta);border:3px solid var(--tinta);outline:5px solid var(--oro);border-radius:2px;overflow:auto;overscroll-behavior:contain}
 .menu[open]{animation:carta .26s ease-out}.menu::backdrop{background:#152c57cc}
@@ -53,6 +57,18 @@ let listo=false;const hoja=atras=>{if(quieto())return;document.querySelector('.v
 // Los números suben hasta su valor
 const contar=l=>{if(quieto())return;for(const e of l){const x=/^(\d+)(.*)$/s.exec(e.textContent);if(!x||+x[1]<2)continue;const t0=performance.now(),fin=+x[1];const p=t=>{if(!e.isConnected)return;const k=Math.min(1,Math.max(0,(t-t0)/800));e.textContent=Math.round(fin*(1-(1-k)**3))+x[2];if(k<1)requestAnimationFrame(p)};p(t0)}};
 
+// ---------- buscador ----------
+// Cada capítulo trae sus palabras clave en data-claves; se busca por el comienzo de cada palabra, sin tildes
+const llano=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),partir=t=>llano(t).split(/[^a-z0-9]+/).filter(Boolean),SOBRAN=new Set('el la los las un una de del y o con para por a en que juego juegos jugar'.split(' '));
+const buscador=()=>{const caps=[...document.querySelectorAll('.cap')];if(!caps.length)return;const claves=caps.map(c=>partir(c.querySelector('h2').textContent+' '+(c.dataset.claves||'')));
+caps[0].insertAdjacentHTML('beforebegin',`<form class="buscador" role="search"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M16 16 23 23" stroke="#2c1d12" stroke-width="5" stroke-linecap="round"/><path d="M16 16 23 23" stroke="#c23a22" stroke-width="2" stroke-linecap="round"/><circle cx="10.5" cy="10.5" r="7.5" fill="#8fb8c4" stroke="#2c1d12" stroke-width="2.4"/></svg><input type="search" id="buscar-juego" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" maxlength="60" aria-label="Buscar un juego" placeholder="Buscar un juego"><button type="button" aria-label="Borrar la búsqueda" hidden>×</button></form><p class="solo-oir" role="status"></p>`);
+caps.at(-1).insertAdjacentHTML('afterend','<div class="sinjuego" hidden><p>No hay ningún juego así todavía.</p><button type="button" class="boton">Sugerir este juego</button></div>');
+const f=document.querySelector('.buscador'),i=f.querySelector('input'),x=f.querySelector('button'),oir=f.nextElementSibling,no=document.querySelector('.sinjuego');
+const filtrar=()=>{const todas=partir(i.value),q=todas.filter(p=>!SOBRAN.has(p));let n=0;caps.forEach((c,k)=>{const va=q.every(p=>claves[k].some(w=>w.startsWith(p)));c.hidden=!va;c.classList.toggle('primera',va&&!n);if(va)n++});
+x.hidden=!i.value;no.hidden=!!n;oir.textContent=q.length?n?`${n} ${n===1?'juego':'juegos'}`:'Ningún juego':''};
+i.oninput=filtrar;x.onclick=()=>{i.value='';filtrar();i.focus()};f.onsubmit=e=>{e.preventDefault();i.blur()};
+no.querySelector('button').onclick=()=>{const t=Q('.buzon textarea');if(t&&!t.value)t.value=`Me gustaría un juego de ${i.value.trim()}`;abrir(true)};filtrar()};
+
 // ---------- mirar los juegos ----------
 const mirar=()=>{const libro=document.getElementById('libro'),pantallas=[...document.querySelectorAll('.pantalla')];let abierta=!libro.hidden?null:pantallas.find(p=>!p.hidden);
 new MutationObserver(()=>{const a=libro.hidden?pantallas.find(p=>!p.hidden)||null:null;if(a===abierta)return;const antes=abierta;abierta=a;if(!listo)return;
@@ -88,5 +104,5 @@ const f=Q('form'),t=Q('textarea'),r=Q('.respuesta'),e=f.querySelector('button');
 e.disabled=true;r.textContent='Enviando…';try{await Promise.race([op.comentar(x,Q('.firma').value.trim()),new Promise((_,no)=>setTimeout(()=>no(new Error('tardó demasiado')),12000))]);t.value='';r.textContent='¡Gracias! Ya llegó.';suena('burbuja')}catch(z){console.warn(z);r.textContent=`No se pudo enviar. Tu texto sigue acá, probá en un rato. (${String(z?.code||z?.message||z).slice(0,80)})`}e.disabled=false}};
 // Botón para mandar un resultado por WhatsApp
 const seguro=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),compartir=t=>`<a class="sec compartir" target="_blank" rel="noopener" href="${seguro('https://wa.me/?text='+encodeURIComponent(t+'\n¿Te animás? '+op.url))}">Compartir</a>`;
-window.AMBIENTE={suena,contar,compartir,iniciar:o=>{op={...op,...o};buzon();mirar()},audio:()=>({estado:ctx?.state,suena:!!pista,musica:gM?.gain.value,efectos:Object.keys(fx).length,pista:pista?.buffer?.duration})};
+window.AMBIENTE={suena,contar,compartir,iniciar:o=>{op={...op,...o};buzon();buscador();mirar()},audio:()=>({estado:ctx?.state,suena:!!pista,musica:gM?.gain.value,efectos:Object.keys(fx).length,pista:pista?.buffer?.duration})};
 }
