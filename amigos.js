@@ -9,8 +9,8 @@ const OTRA=/[?&]otra\b/.test(location.search),caja=()=>OTRA?sessionStorage:local
 // ---------- conexión ----------
 const redFirebase=config=>{let db,ref,desfase=0;const cargar=s=>new Promise((ok,no)=>{const e=document.createElement('script');e.src='firebase/'+s;e.onload=ok;e.onerror=()=>{e.remove();no(new Error('sin biblioteca'))};document.head.append(e)});
 return{TS:null,async entrar(){for(const s of['app','auth','database'])if(s==='app'?!window.firebase:!firebase[s])await cargar(`firebase-${s}-compat.js`);
-if(!firebase.apps.length)firebase.initializeApp(config);const a=firebase.auth();if(OTRA)await a.setPersistence('none');await a.authStateReady?.();const u=a.currentUser||(await a.signInAnonymously()).user;
-if(!db){db=firebase.database();ref=p=>db.ref(p);this.TS=firebase.database.ServerValue.TIMESTAMP;ref('.info/serverTimeOffset').on('value',s=>desfase=s.val()||0)}return u.uid},
+const app=firebase.apps[0]||firebase.initializeApp(config,OTRA?'otra':undefined),a=app.auth();await a.authStateReady?.();const u=a.currentUser||(await a.signInAnonymously()).user;
+if(!db){db=app.database();ref=p=>db.ref(p);this.TS=firebase.database.ServerValue.TIMESTAMP;ref('.info/serverTimeOffset').on('value',s=>desfase=s.val()||0)}return u.uid},
 ahora:()=>Date.now()+desfase,escuchar(p,fn,mal){const r=ref(p),f=r.on('value',s=>fn(s.val()),e=>mal?.(e));return()=>r.off('value',f)},
 leer:p=>ref(p).get().then(s=>s.val()),poner:(p,v)=>ref(p).set(v),cambiar:(p,fn)=>ref(p).transaction(fn,undefined,false).then(r=>r.committed),
 alCaer:(p,v)=>ref(p).onDisconnect().set(v),olvidarCaida:p=>ref(p).onDisconnect().cancel(),conexion:fn=>{const r=ref('.info/connected'),f=r.on('value',s=>fn(!!s.val()));return()=>r.off('value',f)}}};
