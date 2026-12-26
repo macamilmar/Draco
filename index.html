@@ -150,10 +150,10 @@ CENTRO:{x:480,y:525},ZMAX:60,SMIN:.2,PUNTO:1,RADIO:9,PLEGAR:true,AJUSTE:(id,o)=>
 TITULO:'¿Cuánta Argentina sabés?',INTRO:'600 ciudades de más de 10.000 habitantes, 23 minutos. Si un nombre se repite, se marcan todas juntas.',PIDE:'Escribí una ciudad',TODOS:'¡Toda la Argentina!',NOHAY:'No está en esta lista',COMPLETO:'¡Provincia completa!',ALT:'Mapa de la Argentina con sus ciudades',
 TINTAS:regiones.map(([n,c])=>`<span><i style="background:${c}"></i>${n}</span>`).join(''),alCambiar:alCambiar('terra-argentea')});
 
-juegos['tuttos-fructis']=crearTuttos({ID:'tuttos-fructis',CLAVE:'draco:tuttos-fructis',NOMBRE:'Tuttos Fructis',AMIGOS:'https://macamilmar.github.io/draco/',FRASES:frases(0,1,2,3,4,5).reverse().map(f=>f[1]),alCambiar:alCambiar('tuttos-fructis')});
+juegos['tuttos-fructis']=crearTuttos({ID:'tuttos-fructis',CLAVE:'draco:tuttos-fructis',NOMBRE:'Tuttos Fructis',AMIGOS:'https://macamilmar.github.io/Draco/',FRASES:frases(0,1,2,3,4,5).reverse().map(f=>f[1]),alCambiar:alCambiar('tuttos-fructis')});
 
 // Los datos de Firebase no son secretos: lo que se puede leer y escribir lo deciden las reglas de la base
-juegos['tuttos-amigos']=crearAmigos({ID:'tuttos-amigos',NOMBRE:'Tuttos Fructis',URL:'https://macamilmar.github.io/draco/',FRASES:frases(0,1,2,3,4,5).reverse().map(f=>f[1]),partida:juegos['tuttos-fructis'].partida,
+juegos['tuttos-amigos']=crearAmigos({ID:'tuttos-amigos',NOMBRE:'Tuttos Fructis',URL:'https://macamilmar.github.io/Draco/',FRASES:frases(0,1,2,3,4,5).reverse().map(f=>f[1]),partida:juegos['tuttos-fructis'].partida,
 CONFIG:{apiKey:'AIzaSyAgidxOvJ0uQIQ8L9uw2dBwO_n6vzAEWgk',authDomain:'draco-ludens.firebaseapp.com',databaseURL:'https://draco-ludens-default-rtdb.firebaseio.com',projectId:'draco-ludens',appId:'1:574426025806:web:c7f2655aac1a36968d581f'}});
 
 const ver=()=>{const h=location.hash.slice(1),sala=/^sala-([a-z2-9]{6})$/i.exec(h)?.[1].toUpperCase(),a=sala?'tuttos-amigos':h,j=juegos[a];for(const k in juegos)if(k!==a)juegos[k].ocultar();$('libro').hidden=!!j;j?.mostrar(sala);scrollTo(0,0)};
