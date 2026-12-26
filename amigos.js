@@ -3,10 +3,13 @@
 {
 const {norm,sinArticulo,valeLetra,puntuar}=REGLAS_TUTTOS;
 
+// Con ?otra en la dirección, esta pestaña entra como otra persona: sirve para probar una sala en un solo navegador
+const OTRA=/[?&]otra\b/.test(location.search),caja=()=>OTRA?sessionStorage:localStorage;
+
 // ---------- conexión ----------
 const redFirebase=config=>{let db,ref,desfase=0;const cargar=s=>new Promise((ok,no)=>{const e=document.createElement('script');e.src='firebase/'+s;e.onload=ok;e.onerror=()=>{e.remove();no(new Error('sin biblioteca'))};document.head.append(e)});
 return{TS:null,async entrar(){for(const s of['app','auth','database'])if(s==='app'?!window.firebase:!firebase[s])await cargar(`firebase-${s}-compat.js`);
-if(!firebase.apps.length)firebase.initializeApp(config);const a=firebase.auth();await a.authStateReady?.();const u=a.currentUser||(await a.signInAnonymously()).user;
+if(!firebase.apps.length)firebase.initializeApp(config);const a=firebase.auth();if(OTRA)await a.setPersistence('none');await a.authStateReady?.();const u=a.currentUser||(await a.signInAnonymously()).user;
 if(!db){db=firebase.database();ref=p=>db.ref(p);this.TS=firebase.database.ServerValue.TIMESTAMP;ref('.info/serverTimeOffset').on('value',s=>desfase=s.val()||0)}return u.uid},
 ahora:()=>Date.now()+desfase,escuchar(p,fn,mal){const r=ref(p),f=r.on('value',s=>fn(s.val()),e=>mal?.(e));return()=>r.off('value',f)},
 leer:p=>ref(p).get().then(s=>s.val()),poner:(p,v)=>ref(p).set(v),cambiar:(p,fn)=>ref(p).transaction(fn,undefined,false).then(r=>r.committed),
@@ -17,7 +20,7 @@ const red=window.RED_PRUEBA||redFirebase(CONFIG),MIN=5,VOTO=20000,PREVIA=3500,GR
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),plural=(n,a,b)=>`${n} ${n===1?a:b}`,suma=l=>l.reduce((a,b)=>a+b,0);
 const mezclar=l=>{const a=[...l];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const lista=x=>Array.isArray(x)?x:x?Object.values(x):[],clave=t=>norm(sinArticulo(t)),nota='* Vale cualquier cosa, mientras empiece con la letra.';
-const memoria=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch{return''}};
+const memoria=(k,v)=>{try{if(v===undefined)return caja().getItem(k)||'';v?caja().setItem(k,v):caja().removeItem(k)}catch{return''}};
 const R=document.createElement('div');R.hidden=true;R.className='pantalla tuttos amigos';
 R.innerHTML=`<style>
 .amigos .gente{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
