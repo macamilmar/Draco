@@ -160,15 +160,15 @@ const pedirLetra=()=>{S={...S,fase:'letra',l:null};vista();guardar();scrollTo(0,
 const girar=()=>{const usadas=S.hechas.map(h=>h.l),l=mezclar(LETRAS_TUTTOS.filter(x=>!usadas.includes(x)));let i=0;
 $('cuerpo').innerHTML=`<div class="centro"><h2>${S.letras>1?`Letra ${S.hechas.length+1} de ${S.letras}`:'La letra'}</h2><div class="giro" aria-hidden="true">${l[0]}</div><p class="dicho" role="status">El abecedario está girando.</p><div class="par"><button type="button" class="boton frenar">¡Frená!</button></div></div>`;
 const g=$('giro'),b=$('frenar');clearInterval(giro);giro=setInterval(()=>{if(!R.hidden)g.textContent=l[i=(i+1)%l.length]},matchMedia('(prefers-reduced-motion:reduce)').matches?220:65);
-b.onclick=()=>{if(giro){clearInterval(giro);giro=0;S.l=g.textContent;g.classList.add('quieta');$('dicho').textContent=`Salió la ${S.l}. Tenés ${plural(S.dur/60000,'minuto','minutos')} para ${S.temas.length} casilleros.`;b.textContent=`Jugar con la ${S.l}`;guardar()}
+b.onclick=()=>{if(giro){clearInterval(giro);giro=0;S.l=g.textContent;g.classList.add('quieta');window.AMBIENTE?.suena('sello');$('dicho').textContent=`Salió la ${S.l}. Tenés ${plural(S.dur/60000,'minuto','minutos')} para ${S.temas.length} casilleros.`;b.textContent=`Jugar con la ${S.l}`;guardar()}
 else{S={...S,resp:S.temas.map(()=>''),ideas:{},resta:S.dur};correr();vista();guardar();scrollTo(0,0);$('casilleros').querySelector('input').focus({preventScroll:true})}}};
 const correr=()=>{fin=Date.now()+S.resta;S.fase='juego';seguro=false;ultimo=0};
 const pausar=()=>{if(S.fase!=='juego')return;S.resta=foto().resta;S.fase='pausa';seguro=false;vista();guardar()};
 const seguir=()=>{correr();vista();guardar();scrollTo(0,0);(campos().find(x=>!x.value)||campos()[0]).focus({preventScroll:true})};
 const cerrar=()=>{const r=foto().resta;S.hechas.push({l:S.l,resp:S.resp.map(x=>x.trim()),anul:[],resta:r});S.resta=r;S.motivo=r<=0?'tiempo':bien()===S.temas.length?'basta':'planto'};
-const cerrarLetra=()=>{if(S.fase!=='juego')return;cerrar();seguro=false;S.fase='ronda';document.activeElement?.blur?.();vista();guardar();libro();scrollTo(0,0)};
+const cerrarLetra=()=>{if(S.fase!=='juego')return;cerrar();seguro=false;S.fase='ronda';if(S.motivo==='basta')window.AMBIENTE?.suena('campana');document.activeElement?.blur?.();vista();guardar();libro();scrollTo(0,0)};
 const terminar=()=>{S.fase='fin';const p=hecho(),k=[S.temas.length,S.letras,S.dur/60000].join('x'),entera=S.hechas.length===S.letras;S.entera=entera;S.nr=entera&&p>0&&(!recs[k]||p>recs[k].p);
-if(S.nr)recs[k]={p,n:S.temas.length,letras:S.letras,min:S.dur/60000};S.recPrevio=recs[k]?.p||0;vista();guardar();libro();scrollTo(0,0)};
+if(S.nr)recs[k]={p,n:S.temas.length,letras:S.letras,min:S.dur/60000};S.recPrevio=recs[k]?.p||0;vista();window.AMBIENTE?.contar(R.querySelectorAll('.total'));guardar();libro();scrollTo(0,0)};
 
 // ---------- casilleros ----------
 let ultimo=0;const campos=()=>[...R.querySelectorAll('.casillero input')],bien=()=>S.resp.filter((x,i)=>valeLetra(x,S.l,S.temas[i].art)).length;

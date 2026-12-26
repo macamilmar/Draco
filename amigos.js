@@ -144,7 +144,7 @@ if(!nueva){R.querySelectorAll('details').forEach((d,i)=>d.open=!!ab[i]);const g=
 if(s==='jugar'){$('capital').textContent=E.l;conectarCampos();if(!R.hidden)R.querySelector('.casillero input').focus({preventScroll:true})}
 if(s==='letra')girar();else{clearInterval(giro);giro=0}
 R.querySelectorAll('form').forEach(f=>f.onsubmit=enviarForm);const n=$('nuevo')||$('apodo');if(n)n.oninput=()=>borrador=n.value;const c=$('cualcodigo');if(c)c.oninput=()=>codigo=c.value}
-if(nueva){pintada=id;if(!R.hidden)scrollTo(0,0);if(s!=='puerta'&&s!=='espera')fallo('')}
+if(nueva){pintada=id;if(!R.hidden){scrollTo(0,0);const S=window.AMBIENTE;if(s==='previa')S?.suena('sello');if(s==='cerrando'&&B[K()])S?.suena('campana');if(s==='fin'){S?.suena('dragon');S?.contar(R.querySelectorAll('.tabla b'))}}if(s!=='puerta'&&s!=='espera')fallo('')}
 const m=E?jugadas().length*temas().length*10:0,mio=m?tabla().find(x=>x.u===yo)?.pts||0:0,d=m?[.1,.3,.5,.7,.9].filter(x=>mio/m>=x).length:0;dragon.dataset.d=d;$('frase').textContent=FRASES[d];
 if(E&&!conectado)fallo('Sin señal. Se reconecta solo.');else if($('fallo').textContent.startsWith('Sin señal'))fallo('');latir()};
 const girar=()=>{const l=mezclar(LETRAS_TUTTOS.filter(x=>!(E.usadas||'').includes(x)));let i=0;clearInterval(giro);giro=setInterval(()=>{const g=$('giro');if(g&&!R.hidden)g.textContent=l[i=(i+1)%l.length]},matchMedia('(prefers-reduced-motion:reduce)').matches?220:65);$('giro').textContent=l[0]};
@@ -172,6 +172,7 @@ votar:()=>red.poner(base()+`objeciones/${k}/${d.o}/v/${yo}`,d.v==='1').catch(()=
 // Llega desde el link (#sala-CODIGO) o desde el botón "Jugar con amigos"
 const mostrar=c=>{R.hidden=false;if(entrado&&(!c||c===cod)){hash('#sala-'+cod);vista();return}
 if(c&&c!==cod){if(entrado)salir();pedido=c;const a=memoria('draco:apodo');if(a&&memoria('draco:sala')===c){entrarSala(c,a);return}}else pedido='';vista()};
-return{R,mostrar,ocultar:()=>{R.hidden=true},cargar(){vista()},estado:()=>null};
+return{R,mostrar,ocultar:()=>{R.hidden=true},cargar(){vista()},estado:()=>null,
+comentar:async(t,n)=>{const u=await red.entrar();await red.poner(`comentarios/${u}/${Date.now().toString(36)}`,{t,n:n||'',f:red.TS})}};
 };
 }

@@ -120,13 +120,15 @@ p{margin:0}button,input,a{font:inherit;color:inherit}
 .tintas{display:flex;flex-wrap:wrap;gap:4px 16px;padding-top:8px;font-size:16px}.tintas:empty{display:none}.tintas i{display:inline-block;width:16px;height:16px;border:2px solid var(--tinta);margin-right:6px;vertical-align:-2px}
 </style>
 
-<script src="paises.js?v=db03c261"></script>
-<script src="mapa.js?v=db03c261"></script>
-<script src="ciudades.js?v=db03c261"></script>
-<script src="provincias.js?v=db03c261"></script>
-<script src="motor.js?v=db03c261"></script>
-<script src="tuttos.js?v=db03c261"></script>
-<script src="amigos.js?v=db03c261"></script>
+<script src="paises.js?v=b475635d"></script>
+<script src="mapa.js?v=b475635d"></script>
+<script src="ciudades.js?v=b475635d"></script>
+<script src="provincias.js?v=b475635d"></script>
+<script src="motor.js?v=b475635d"></script>
+<script src="tuttos.js?v=b475635d"></script>
+<script src="amigos.js?v=b475635d"></script>
+<script src="efectos.js?v=b475635d"></script>
+<script src="ambiente.js?v=b475635d"></script>
 <script>{
 const $=i=>document.getElementById(i),juegos={},niveles={};
 const alCambiar=id=>e=>{niveles[id]=e.d;document.querySelector('.tapa .mini').dataset.d=Math.max(...Object.values(niveles));
@@ -159,7 +161,10 @@ CONFIG:{apiKey:'AIzaSyAgidxOvJ0uQIQ8L9uw2dBwO_n6vzAEWgk',authDomain:'draco-luden
 const ver=()=>{const h=location.hash.slice(1),sala=/^sala-([a-z2-9]{6})$/i.exec(h)?.[1].toUpperCase(),a=sala?'tuttos-amigos':h,j=juegos[a];for(const k in juegos)if(k!==a)juegos[k].ocultar();$('libro').hidden=!!j;j?.mostrar(sala);scrollTo(0,0)};
 document.querySelectorAll('a[href^="#"]').forEach(k=>k.onclick=e=>{e.preventDefault();location.hash=k.getAttribute('href');ver()});
 addEventListener('hashchange',ver);
-const arrancar=d=>{for(const k in juegos)juegos[k].cargar(d?.juegos?.[k]||(k==='mappa-mundi'&&d?.S?d:null));ver()};
+const arrancar=d=>{for(const k in juegos)juegos[k].cargar(d?.juegos?.[k]||(k==='mappa-mundi'&&d?.S?d:null));ver();
+// Abrir el menú pausa la partida de un jugador; en una sala con amigos el reloj es de todos y sigue
+const pausar=()=>{const k=location.hash.slice(1);if(juegos[k]&&k!=='tuttos-amigos'){juegos[k].ocultar();juegos[k].mostrar()}};
+AMBIENTE.iniciar({pausar,url:'https://macamilmar.github.io/Draco/',comentar:juegos['tuttos-amigos'].comentar})};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({juegos:Object.fromEntries(Object.entries(juegos).map(([k,j])=>[k,j.estado()]))}));
 if(hot?.ready)hot.ready(arrancar);else arrancar(hot?.data);
 }</script>
