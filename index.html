@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Draco Ludens</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="fuentes/fuentes.css">
+<style>
+:root{color-scheme:light;--lapis:#1f3f7a;--noche:#152c57;--perg:#f6e9c9;--perg2:#ecd9ab;--tinta:#2c1d12;--oro:#e6b63c;--berm:#c23a22;--verde:#3f8058}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--perg);color:var(--tinta);font:400 17px/1.5 Alegreya,Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:"Pirata One",serif;font-weight:400;line-height:1.05;margin:0}
+p{margin:0}button,input,a{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--berm);outline-offset:2px}
+.w{max-width:1000px;margin:auto;padding-inline:18px}
+.vina{height:44px;background:var(--perg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='44'%3E%3Cpath d='M0 22C20 2 60 2 80 22S140 42 160 22' fill='none' stroke='%232c1d12' stroke-width='4'/%3E%3Cpath d='M0 22C20 2 60 2 80 22S140 42 160 22' fill='none' stroke='%233f8058' stroke-width='2'/%3E%3Cg stroke='%232c1d12'%3E%3Cpath d='M38 8c2 14 12 20 24 18c0-12-10-20-24-18z' fill='%231f3f7a'/%3E%3Cpath d='M118 36c2-14 12-20 24-18c0 12-10 20-24 18z' fill='%23c23a22'/%3E%3Ccircle cx='22' cy='29' r='5' fill='%23e6b63c'/%3E%3Ccircle cx='102' cy='15' r='5' fill='%23e6b63c'/%3E%3C/g%3E%3C/svg%3E") center/160px 44px repeat-x}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 22px;background:var(--berm);color:#fff6e0;border:2px solid var(--tinta);border-radius:4px;box-shadow:0 3px 0 var(--tinta);font-weight:700;text-decoration:none;cursor:pointer}
+.boton:active{transform:translateY(3px);box-shadow:none}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<div id="libro">
+<style>
+.tapa{background:var(--lapis);color:var(--perg);text-align:center;padding:22px 0 26px}
+.tapa h1{font-size:clamp(58px,17vw,104px);color:var(--oro)}
+.tapa .sub{font:400 23px Almendra,serif;margin-top:2px}
+.mini{display:block;width:100%;max-width:560px;margin:14px auto 0;border:3px solid var(--tinta);outline:7px solid var(--oro);outline-offset:-2px;border-radius:2px}
+.humo{animation:humo 5s ease-in-out infinite alternate}@keyframes humo{to{transform:translateY(-7px)}}
+.e1,.e2,.fuego,.chispa,.corona,[data-d]:not([data-d="0"]) .e0{display:none}[data-d="1"] .e1,[data-d="2"] .e2,[data-d="3"] .e2,[data-d="3"] .chispa,[data-d="4"] .e2,[data-d="4"] .fuego,[data-d="5"] .e2,[data-d="5"] .fuego,[data-d="5"] .corona{display:inline}[data-d="4"] .humo,[data-d="5"] .humo{display:none}
+.caps{padding-block:26px 34px}
+.cap{display:grid;grid-template-columns:112px 1fr;gap:18px;align-items:start;padding-block:20px}
+.cap+.cap{border-top:2px solid var(--tinta)}
+.cap svg{width:100%;display:block}.cap h2{font-size:42px}.cap p{margin:4px 0 14px;max-width:46ch}
+.record{margin:12px 0 0!important;font-weight:700}.record:empty{display:none}.cap.vacio h2{font-size:31px}.cap.vacio p{margin:4px 0 0}
+.margen{display:block;width:min(100%,330px);margin:6px auto 0}
+</style>
+<header class="tapa"><div class="w">
+<h1>Draco Ludens</h1><p class="sub">Liber Ludorum, el libro de los juegos</p>
+<svg class="mini" viewBox="0 0 400 290" role="img" aria-label="Un dragón rojo enroscado bajo las estrellas" data-d="0">
+<rect width="400" height="290" fill="#152c57"/>
+<g fill="#e6b63c"><path id="es" d="M0-8 2-2 8 0 2 2 0 8-2 2-8 0-2-2z" transform="translate(48 44)"/><use href="#es" x="70" y="22"/><use href="#es" x="300" y="8"/><use href="#es" x="320" y="75"/><use href="#es" x="-18" y="70"/><use href="#es" x="150" y="-18"/><use href="#es" x="215" y="-22"/></g>
+<path d="M338 22a24 24 0 1 0 22 36a20 20 0 0 1-22-36z" fill="#f6e9c9" stroke="#2c1d12" stroke-width="2"/>
+<path d="M0 236C60 212 120 226 200 220S340 212 400 232V290H0z" fill="#3f8058" stroke="#2c1d12" stroke-width="3"/>
+<path d="M0 262C90 250 250 276 400 256V290H0z" fill="#2f6646"/>
+<g stroke="#2c1d12" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M102 160 82 140 112 138 100 112 132 116 128 90 158 100 164 76 186 92 200 70 216 90 340 170 200 200z" fill="#e6b63c"/>
+<path d="M88 232C78 142 146 90 216 88C304 86 352 150 340 232C300 262 140 262 88 232z" fill="#c23a22"/>
+<path d="M340 232C348 170 322 118 270 98C300 140 300 200 262 246C300 246 326 242 340 232z" fill="#8f2415" stroke="none"/>
+<path d="M232 240C216 196 246 160 284 166C318 172 330 206 314 240" fill="#d1492e"/>
+<path d="M174 168C168 104 214 48 316 38C298 60 302 80 322 96C296 98 286 114 296 136C270 132 252 144 254 170C228 152 198 154 174 168z" fill="#e6b63c"/>
+<path d="M174 168C196 110 246 66 316 38M174 168C214 122 260 98 322 96M174 168C214 142 250 130 296 136" fill="none" stroke-width="2.5"/>
+<path d="M174 168C168 104 214 48 316 38" fill="none" stroke-width="6"/>
+</g>
+<g fill="none" stroke="#f6e9c9" stroke-width="2.5" stroke-linecap="round" opacity=".75"><path d="M112 176q7 9 14 0M126 192q7 9 14 0M112 206q7 9 14 0M132 154q7 9 14 0M146 176q7 9 14 0M154 200q7 9 14 0M176 188q7 9 14 0M196 178q7 9 14 0M184 212q7 9 14 0M206 202q7 9 14 0"/></g>
+<g fill="none" stroke-linecap="round"><path d="M326 226C352 268 262 270 196 264C150 260 112 266 74 262" stroke="#2c1d12" stroke-width="29"/><path d="M326 226C352 268 262 270 196 264C150 260 112 266 74 262" stroke="#c23a22" stroke-width="23"/><path d="M300 268C250 272 200 268 150 267" stroke="#e6b63c" stroke-width="5" stroke-dasharray="2 12"/></g>
+<path d="M78 250 34 246 46 262 30 278 78 274z" fill="#e6b63c" stroke="#2c1d12" stroke-width="3" stroke-linejoin="round"/>
+<g stroke="#2c1d12" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M150 200C172 196 186 180 184 160C168 176 150 176 134 188zM128 192C140 184 146 170 140 154C130 168 116 174 108 188z" fill="#f6e9c9"/>
+<path d="M178 246C186 214 154 188 120 190C98 191 82 206 58 210C40 212 32 224 38 236C46 250 78 250 108 252C136 256 164 258 178 246z" fill="#d1492e"/>
+<path d="M40 236C66 238 92 240 112 232" fill="none"/><path d="M58 238l5 9 6-8M80 239l5 9 6-9" fill="#f6e9c9" stroke-width="2"/>
+<path class="e0" d="M98 212q11 10 23-1M100 217l-4 5M109 219l-1 6M118 216l3 5" fill="none"/><g class="e1"><path d="M96 214q13 12 26-2z" fill="#e6b63c"/><path d="M110 214v5" stroke-width="4"/></g><g class="e2"><path d="M94 212q14-18 29-1q-14 15-29 1z" fill="#f7d774"/><path d="M109 205v13" stroke-width="4.5"/></g><path d="M146 214c14-2 24 6 28 18c-14 2-24-4-28-18z" fill="#e6b63c"/>
+<circle cx="50" cy="220" r="2.5" fill="#2c1d12"/></g>
+<g class="fuego" stroke="#2c1d12" stroke-width="3" stroke-linejoin="round"><path d="M42 226C16 214 26 190 10 172C32 170 24 144 44 128C42 152 66 158 58 182C74 188 68 212 52 222z" fill="#d1492e"/><path d="M44 220C32 208 36 196 30 186C42 184 38 172 45 162C46 180 56 184 52 198C60 204 56 214 50 218z" fill="#f2c14a" stroke="none"/></g><g class="chispa" fill="#f2c14a" stroke="#c23a22" stroke-width="2"><circle cx="22" cy="200" r="5"/><circle cx="66" cy="172" r="4"/><circle cx="20" cy="150" r="3.5"/></g><path class="corona" d="M100 192 94 162 110 176 120 154 130 175 147 160 142 190z" fill="#e6b63c" stroke="#2c1d12" stroke-width="3" stroke-linejoin="round"/><g class="humo" fill="none" stroke="#f6e9c9" stroke-width="4" stroke-linecap="round"><path d="M40 204C22 194 48 182 34 170C22 160 40 146 50 156C56 164 46 170 42 164"/><path d="M60 196C54 186 70 180 64 170" stroke-width="3"/></g>
+</svg></div></header>
+<div class="vina"></div>
+<main class="w caps">
+<section class="cap"><svg viewBox="0 0 112 112" aria-hidden="true"><rect x="2" y="2" width="108" height="108" fill="#1f3f7a" stroke="#2c1d12" stroke-width="4"/><rect x="9" y="9" width="94" height="94" fill="none" stroke="#e6b63c" stroke-width="3"/><circle cx="56" cy="56" r="40" fill="#8fb8c4" stroke="#2c1d12" stroke-width="2"/><path d="M28 36c12-14 24-10 24 2s-10 8-8 20-10 12-14 0-8-10-2-22zM64 30c14-6 26 6 28 18s-10 6-10 18-8 16-14 4 4-14-4-20-8-16 0-20z" fill="#6fae7d" stroke="#2c1d12" stroke-width="2"/><text x="56" y="86" text-anchor="middle" font-family="Pirata One" font-size="88" fill="#c23a22" stroke="#f6e9c9" stroke-width="6" paint-order="stroke">M</text></svg>
+<div><h2>Mappa Mundi</h2><p>Escribí todos los países que puedas antes de que se vacíe el reloj de arena. Son 196 y tenés 12 minutos.</p><a class="boton" id="jugar-mappa-mundi" href="#mappa-mundi">Jugar</a><p class="record" id="record-mappa-mundi"></p></div></section>
+<section class="cap"><svg viewBox="0 0 112 112" aria-hidden="true"><rect x="2" y="2" width="108" height="108" fill="#fdf8ea"/><path d="M2 2H110V37H2zM2 75H110V110H2z" fill="#7db9e0"/><rect x="2" y="2" width="108" height="108" fill="none" stroke="#2c1d12" stroke-width="4"/><rect x="9" y="9" width="94" height="94" fill="none" stroke="#e6b63c" stroke-width="3"/><path d="M72.0 44.2L74.0 27.0L76.0 44.2zM76.7 44.3Q75.3 38.0 81.1 36.2T84.7 30.1Q87.7 38.8 82.5 40.1T80.4 45.9zM80.9 46.2L94.5 35.5L83.8 49.1zM84.1 49.6Q87.6 44.2 93.0 47.0T99.9 45.3Q95.9 53.5 91.2 50.8T85.7 53.3zM85.8 54.0L103.0 56.0L85.8 58.0zM85.7 58.7Q92.0 57.3 93.8 63.1T99.9 66.7Q91.2 69.7 89.9 64.5T84.1 62.4zM83.8 62.9L94.5 76.5L80.9 65.8zM80.4 66.1Q85.8 69.6 83.0 75.0T84.7 81.9Q76.5 77.9 79.2 73.2T76.7 67.7zM76.0 67.8L74.0 85.0L72.0 67.8zM71.3 67.7Q72.7 74.0 66.9 75.8T63.3 81.9Q60.3 73.2 65.5 71.9T67.6 66.1zM67.1 65.8L53.5 76.5L64.2 62.9zM63.9 62.4Q60.4 67.8 55.0 65.0T48.1 66.7Q52.1 58.5 56.8 61.2T62.3 58.7zM62.2 58.0L45.0 56.0L62.2 54.0zM62.3 53.3Q56.0 54.7 54.2 48.9T48.1 45.3Q56.8 42.3 58.1 47.5T63.9 49.6zM64.2 49.1L53.5 35.5L67.1 46.2zM67.6 45.9Q62.2 42.4 65.0 37.0T63.3 30.1Q71.5 34.1 68.8 38.8T71.3 44.3z" fill="#e6b63c" stroke="#2c1d12" stroke-width="1.2" stroke-linejoin="round"/><circle cx="74" cy="56" r="13" fill="#f2c14a" stroke="#2c1d12" stroke-width="1.8"/><path d="M67 52q2.5-2 5 0M76 52q2.5-2 5 0M74 53v5l-1.5 1M69.5 62q4.5 3.5 9 0" fill="none" stroke="#2c1d12" stroke-width="1.4" stroke-linecap="round"/><circle cx="69.6" cy="54.3" r="1.2" fill="#2c1d12"/><circle cx="78.5" cy="54.3" r="1.2" fill="#2c1d12"/><text x="33" y="78" text-anchor="middle" font-family="Pirata One" font-size="66" fill="#1f3f7a" stroke="#fdf8ea" stroke-width="6" paint-order="stroke">T</text></svg>
+<div><h2>Terra Argentea</h2><p>Escribí las ciudades argentinas de más de 10.000 habitantes. Son 600 y tenés 23 minutos.</p><a class="boton" id="jugar-terra-argentea" href="#terra-argentea">Jugar</a><p class="record" id="record-terra-argentea"></p></div></section>
+<section class="cap"><svg viewBox="0 0 112 112" aria-hidden="true"><rect x="2" y="2" width="108" height="108" fill="#3f8058" stroke="#2c1d12" stroke-width="4"/><rect x="9" y="9" width="94" height="94" fill="none" stroke="#e6b63c" stroke-width="3"/><g stroke="#2c1d12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M46 74C44 44 100 44 98 74" fill="none" stroke-width="6"/><path d="M46 74C44 44 100 44 98 74" fill="none" stroke="#a8682e" stroke-width="2.5"/><circle cx="60" cy="66" r="11" fill="#c23a22"/><path d="M60 56c0-4 2-6 5-7" fill="none"/><path d="M60 55c-5-5-9-3-11-1c4 4 8 4 11 1z" fill="#74b583"/><circle cx="87" cy="66" r="10" fill="#e8923a"/><path d="M74 44c4 0 5 4 5 8c5 3 8 8 7 14c-1 7-22 7-23 0c-1-6 2-11 7-14c0-4 1-8 4-8z" fill="#d9c94a"/><path d="M74 44l2-6" fill="none"/><g fill="#7a4f9a"><circle cx="96" cy="76" r="4.5"/><circle cx="100" cy="83" r="4.5"/><circle cx="94" cy="84" r="4.5"/><circle cx="98" cy="91" r="4.5"/></g><path d="M42 74H98L91 98H49z" fill="#d9a24a"/><path d="M45 82H96M47 90H93M54 74l3 24M64 74l2 24M75 74v24M86 74l-3 24" fill="none" stroke-width="1.6"/><path d="M40 74H100" stroke-width="7"/><path d="M40 74H100" stroke="#e6b63c" stroke-width="3"/></g><text x="35" y="76" text-anchor="middle" font-family="Pirata One" font-size="78" fill="#e6b63c" stroke="#2c1d12" stroke-width="6" paint-order="stroke">T</text></svg>
+<div><h2>Tuttos Fructis <small style="display:block;font:400 22px/1.2 Almendra,serif">(tutti fruti)</small></h2><p>Frená la letra y llená todos los casilleros antes de que se vacíe el reloj. Elegís los temas, y también podés inventar los tuyos.</p><a class="boton" id="jugar-tuttos-fructis" href="#tuttos-fructis">Jugar</a><p class="record" id="record-tuttos-fructis"></p></div></section>
+<section class="cap vacio"><svg viewBox="0 0 112 112" aria-hidden="true"><rect x="2" y="2" width="108" height="108" fill="#c23a22" stroke="#2c1d12" stroke-width="4"/><rect x="9" y="9" width="94" height="94" fill="none" stroke="#e6b63c" stroke-width="3"/><path d="M34 88C30 60 56 24 92 20C88 48 70 68 48 74L34 92z" fill="#f6e9c9" stroke="#2c1d12" stroke-width="3" stroke-linejoin="round"/><path d="M34 92C46 66 62 44 84 28" fill="none" stroke="#2c1d12" stroke-width="2.5"/></svg>
+<div><h2>Capítulo por escribir</h2><p>Acá va el próximo juego. Cada uno suma su capítulo, con su color y su ilustración.</p></div></section>
+<svg class="margen" viewBox="0 0 330 150" role="img" aria-label="Un caballero montado en un caracol">
+<g stroke="#2c1d12" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M10 138H320" fill="none"/><path d="M60 136C110 132 130 120 190 120C218 120 226 100 230 78C234 62 258 62 260 80C262 112 246 136 210 137z" fill="#e6b63c"/><path d="M238 68 230 44M252 67 260 44" fill="none"/><circle cx="230" cy="42" r="4" fill="#c23a22"/><circle cx="260" cy="42" r="4" fill="#c23a22"/><path d="M250 92q6 4 9-2" fill="none"/>
+<circle cx="140" cy="94" r="40" fill="#1f3f7a"/><path d="M140 94c0-8 12-8 12 2s-22 14-24-2 28-26 38-4-20 42-44 26" fill="none" stroke="#f6e9c9" stroke-width="4"/>
+<path d="M152 34C160 30 178 32 182 42L186 72C172 80 158 76 148 68z" fill="#c23a22"/><path d="M160 70 178 74 186 98 200 100" fill="none" stroke-width="8"/><path d="M160 70 178 74 186 98 200 100" fill="none" stroke="#b9bcc0" stroke-width="4"/><path d="M154 34V16C154 4 178 4 178 16V34z" fill="#b9bcc0"/><path d="M164 18H180M170 24V32" fill="none"/><path d="M164 7C156-2 144 4 138 12C148 12 156 12 164 7z" fill="#3f8058"/><path d="M96 62 306 46" stroke-width="7"/><path d="M96 62 306 46" stroke="#f6e9c9" stroke-width="3"/><path d="M196 38c14-4 14 22 2 32c-16-4-20-24-2-32z" fill="#e6b63c"/></g></svg>
+</main>
+<div class="vina"></div><style>.creditos{padding-block:10px 22px;font-size:14px;text-align:center}</style><p class="w creditos">Mapas: Natural Earth y <a href="https://www.geoboundaries.org">geoBoundaries</a> (IGN y OCHA, CC BY 3.0 IGO), simplificados. Ciudades: <a href="https://www.geonames.org">GeoNames</a> (CC BY 4.0) y datos.gob.ar.</p></div>
+
+<style>
+.barra{position:sticky;top:0;z-index:5;background:var(--lapis);color:var(--perg);border-bottom:5px solid var(--oro);padding:4px 0 6px}
+.fila{display:flex;align-items:center;gap:12px}.fila h1{font-size:32px;color:var(--oro);flex:1}
+.volver{display:inline-flex;align-items:center;min-height:44px}
+.barra input{flex:1;width:100%;min-height:50px;background:var(--perg);color:var(--tinta);border:2px solid var(--tinta);border-radius:3px;padding:4px 14px;font:700 20px Almendra,serif}
+.barra input::placeholder{color:#6d5638;font-weight:400;opacity:1}.barra input:disabled{background:#d8c89f;opacity:1}
+.dato .pista{min-height:40px;padding:2px 12px;background:var(--oro);color:var(--tinta);border:2px solid var(--tinta);border-radius:4px;font-weight:700;white-space:nowrap;cursor:pointer}.dato .pista:disabled{background:#8d99b3;cursor:default}.dato .aviso{flex:1;line-height:1.2}
+.dada{margin-top:6px;padding:5px 12px;background:var(--noche);border:1px solid var(--oro);border-radius:3px;line-height:1.3}.dada b{font:700 19px Almendra,serif;color:var(--oro);letter-spacing:.04em;margin-right:6px}.dada span{font-size:16px}
+.anillo{pointer-events:none;animation:late 1.1s ease-in-out infinite alternate}@keyframes late{from{opacity:.35}}
+.reloj{display:flex;align-items:center;gap:7px;font-weight:700;font-size:23px;font-variant-numeric:tabular-nums}.reloj svg{width:30px;height:46px}
+.poco .hora{background:var(--berm);padding:0 6px;border-radius:3px}
+.dato{justify-content:space-between;min-height:30px;padding-top:4px;font-size:17px}.dato b{white-space:nowrap}.aviso{text-align:right}
+.marco{position:relative;border-bottom:5px solid var(--oro);height:min(54vh,560px);height:min(54svh,560px);min-height:270px;background:#2b5590;overflow:hidden}
+.lienzo{position:absolute;inset:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.lienzo svg{display:block;width:100%;height:100%}
+.lienzo path,.lienzo circle{vector-effect:non-scaling-stroke}
+.lienzo text{font-family:Almendra,serif;font-weight:700;text-anchor:middle;dominant-baseline:middle;fill:var(--tinta);stroke:#fbf1d8;paint-order:stroke;stroke-linejoin:round;pointer-events:none}
+.lienzo text.no{fill:#a3200c}
+.zoom{position:absolute;right:12px;bottom:12px;display:grid;gap:8px}
+.zoom button{width:46px;height:46px;font:700 26px/1 Alegreya,serif;background:var(--perg);border:2px solid var(--tinta);border-radius:50%;cursor:pointer}
+.velo{position:absolute;inset:0;display:grid;place-items:center;padding:14px;background:#152c5799}
+.velo.tapa-todo{background:#152c57}
+.carta{background:var(--perg);border:3px solid var(--tinta);outline:5px solid var(--oro);border-radius:2px;padding:16px 20px;text-align:center;max-width:380px}
+.carta h2{font-size:34px}.carta p{margin:6px 0 12px}.par{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.mando{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center;padding-block:18px 10px}
+.mando .mini{margin:0;outline-width:4px}.mando h2{font-size:27px;margin-bottom:10px}.mando .par{justify-content:flex-start}
+.sec{background:var(--perg);border:2px solid var(--tinta);border-radius:4px;min-height:46px;padding:4px 16px;font-weight:700;cursor:pointer}
+.rollos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:26px 22px;padding-block:14px 34px}
+.rollo{position:relative;background:#fdf5df;border-inline:2px solid var(--tinta);padding:20px 16px 22px}
+.rollo::before,.rollo::after{content:"";position:absolute;left:-9px;right:-9px;height:13px;background:var(--c);border:2px solid var(--tinta);border-radius:8px}.rollo::before{top:-7px}.rollo::after{bottom:-7px}
+.rollo header{display:flex;align-items:center;gap:10px}.rollo header svg{width:34px;flex:none}.rollo h3{font-size:27px;flex:1}.rollo b{font-size:19px;white-space:nowrap}
+.rollo ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:3px 14px;font:400 18px/1.4 Almendra,serif}
+.rollo ul:empty{margin:0}.rollo li.no{color:#a3200c;text-decoration:underline dotted;text-underline-offset:4px}
+.rollo .falta{margin-top:8px;font-size:16px;color:#6d4a2a}
+.rollo .lacre{position:absolute;right:12px;bottom:-16px;width:78px;z-index:1}.rollo.lleno{padding-bottom:58px}
+@media(max-width:700px){.escribe .marco{height:38vh;height:38svh;min-height:200px}.mando{grid-template-columns:120px 1fr}}
+.rollo summary{display:flex;align-items:center;gap:10px;min-height:44px;margin:-8px 0;cursor:pointer;list-style:none}.rollo summary::-webkit-details-marker{display:none}.rollo summary svg{width:34px;flex:none}
+.rollo details>summary::after{content:"";width:9px;height:9px;border:solid var(--tinta);border-width:0 3px 3px 0;transform:rotate(45deg);margin:-5px 3px 0 0;flex:none}.rollo details[open]>summary::after{transform:rotate(225deg);margin-top:5px}
+.compacto .rollos{gap:22px 20px}.compacto .rollo ul{margin-top:16px}
+.tintas{display:flex;flex-wrap:wrap;gap:4px 16px;padding-top:8px;font-size:16px}.tintas:empty{display:none}.tintas i{display:inline-block;width:16px;height:16px;border:2px solid var(--tinta);margin-right:6px;vertical-align:-2px}
+</style>
+
+<script src="paises.js"></script>
+<script src="mapa.js"></script>
+<script src="ciudades.js"></script>
+<script src="provincias.js"></script>
+<script src="motor.js"></script>
+<script src="tuttos.js"></script>
+<script src="amigos.js"></script>
+<script>{
+const $=i=>document.getElementById(i),juegos={},niveles={};
+const alCambiar=id=>e=>{niveles[id]=e.d;document.querySelector('.tapa .mini').dataset.d=Math.max(...Object.values(niveles));
+$('record-'+id).textContent=e.texto;$('jugar-'+id).textContent=e.fase==='pausa'||e.fase==='juego'?'Seguir la partida':'Jugar'};
+const frases=(...n)=>['El dragón duerme','El dragón abrió un ojo','El dragón está despierto','El dragón echa chispas','El dragón escupe fuego','¡El dragón salió a jugar!'].map((t,i)=>[n[i],t]).reverse();
+
+const PR='Es parte del Reino Unido',NC='No cuenta en esta lista';
+// Los países muy chicos quedan para el final en las pistas
+const islitas=new Set(MAPA.puntos.map(p=>p[0])),conocidas=new Set(CONOCIDAS);
+juegos['mappa-mundi']=crearJuego({ID:'mappa-mundi',CLAVE:'draco:mappa-mundi',DUR:12*60000,NOMBRE:'Mappa Mundi',GRUPOS:CONTINENTES,
+MAPA:{...MAPA,W:1000,H:500,ALTO:450,fondo:`<g transform="translate(150 372)" stroke="#2c1d12" stroke-width="1.6" stroke-linejoin="round"><circle r="33" fill="#f6e9c9"/><circle r="27" fill="none" stroke="#c23a22"/><path d="M0-25 5-5 25 0 5 5 0 25-5 5-25 0-5-5z" fill="#e6b63c" transform="rotate(45) scale(.72)"/><path d="M0-40 6-6 32 0 6 6 0 32-6 6-32 0-6-6z" fill="#c23a22"/></g><g transform="translate(405 345)" stroke="#2c1d12" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-34 14C-34-8-14-8-14 14zM-10 14C-10-14 14-14 14 14zM-46 14C-52 4-58 6-64-2C-60 14-60 14-58 14z" fill="#3f8058"/><path d="M18 14C22-2 16-14 24-26C32-36 50-30 54-20L42-18 52-12C44-8 38-10 36-4C34 4 38 8 36 14z" fill="#3f8058"/><path d="M24-26 18-34 30-31 32-40 38-30" fill="#e6b63c"/><circle cx="37" cy="-23" r="1.6" fill="#f6e9c9"/><path d="M-66 15q6-5 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0" fill="none" stroke="#a9c6e6" stroke-width="2"/></g><g transform="translate(690 345)" stroke="#2c1d12" stroke-width="1.5" stroke-linejoin="round"><path d="M0 8V-34" stroke-width="3"/><path d="M-18-28C-6-32 8-32 20-28C26-18 26-10 20-2C8-6-6-6-18-2C-12-12-12-20-18-28z" fill="#f6e9c9"/><path d="M4-30V-4M-10-17H23" stroke="#c23a22" stroke-width="4"/><path d="M0-34 14-39 0-43z" fill="#c23a22"/><path d="M-28 4C-10 10 12 10 30 2C28 16 20 22 12 22H-12C-22 22-26 14-28 4z" fill="#a8682e"/><path d="M-34 23q6-5 12 0t12 0 12 0 12 0 12 0 12 0" fill="none" stroke="#a9c6e6" stroke-width="2"/></g>`},CENTRO:{x:500,y:230},ZMAX:16,SMIN:1.5,PUNTO:1.5,DERECHA:['028','052','212','308','659','670','662'],
+AJUSTE:(id,o)=>{if(id==='152'){o.lx-=15;o.s=6}},FRASES:frases(0,15,50,100,150,196),FACIL:id=>!islitas.has(id),
+PISTAS:{corea:'¿Del Norte o del Sur?',inglaterra:PR,escocia:PR,gales:PR,groenlandia:'Es parte de Dinamarca',guayanafrancesa:'Es parte de Francia',puertorico:NC,palestina:NC,hongkong:NC},
+TITULO:'¿Cuántos países sabés?',INTRO:'196 países, 12 minutos. Se marcan solos a medida que los escribís.',PIDE:'Escribí un país',TODOS:'¡Los sabés todos!',NOHAY:'No encuentro ese país',COMPLETO:'¡Continente completo!',ALT:'Mapa del mundo',alCambiar:alCambiar('mappa-mundi')});
+
+const regiones=[...new Map(CIUDADES.map(p=>[p[3],p[1]]))],cerca=Object.fromEntries(MAPA_CIUDADES.puntos.map(p=>[p[0],p[3]]));
+// El tamaño de cada nombre depende de cuán cerca esté la ciudad vecina, para que no se pisen
+juegos['terra-argentea']=crearJuego({ID:'terra-argentea',CLAVE:'draco:terra-argentea:ciudades-600',DUR:23*60000,NOMBRE:'Terra Argentea',GRUPOS:CIUDADES,
+MAPA:{...MAPA_CIUDADES,W:1000,H:1090,ALTO:1050,fondo:`<path d="${MAPA_CIUDADES.vecinos}" fill="#c9b27c" stroke="#2c1d12" stroke-width=".8"/><g stroke="#2c1d12" stroke-width="1.1" stroke-linejoin="round">${MAPA_CIUDADES.base.map((d,i)=>`<path data-g="${i}" d="${d}" fill="#fbf1d8"/>`).join('')}</g><path d="${MAPA_CIUDADES.partidos}" fill="none" stroke="#2c1d12" stroke-opacity=".75" stroke-width=".9"/><g transform="translate(880 560) scale(1.5)" stroke="#2c1d12" stroke-width="1.6" stroke-linejoin="round"><circle r="33" fill="#f6e9c9"/><circle r="27" fill="none" stroke="#c23a22"/><path d="M0-25 5-5 25 0 5 5 0 25-5 5-25 0-5-5z" fill="#e6b63c" transform="rotate(45) scale(.72)"/><path d="M0-40 6-6 32 0 6 6 0 32-6 6-32 0-6-6z" fill="#c23a22"/></g><g transform="translate(660 745) scale(1.6)" stroke="#2c1d12" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-34 14C-34-8-14-8-14 14zM-10 14C-10-14 14-14 14 14zM-46 14C-52 4-58 6-64-2C-60 14-60 14-58 14z" fill="#3f8058"/><path d="M18 14C22-2 16-14 24-26C32-36 50-30 54-20L42-18 52-12C44-8 38-10 36-4C34 4 38 8 36 14z" fill="#3f8058"/><path d="M24-26 18-34 30-31 32-40 38-30" fill="#e6b63c"/><circle cx="37" cy="-23" r="1.6" fill="#f6e9c9"/><path d="M-66 15q6-5 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0" fill="none" stroke="#a9c6e6" stroke-width="2"/></g><g transform="translate(760 470) scale(1.3)" stroke="#2c1d12" stroke-width="1.5" stroke-linejoin="round"><path d="M0 8V-34" stroke-width="3"/><path d="M-18-28C-6-32 8-32 20-28C26-18 26-10 20-2C8-6-6-6-18-2C-12-12-12-20-18-28z" fill="#f6e9c9"/><path d="M4-30V-4M-10-17H23" stroke="#c23a22" stroke-width="4"/><path d="M0-34 14-39 0-43z" fill="#c23a22"/><path d="M-28 4C-10 10 12 10 30 2C28 16 20 22 12 22H-12C-22 22-26 14-28 4z" fill="#a8682e"/><path d="M-34 23q6-5 12 0t12 0 12 0 12 0 12 0 12 0" fill="none" stroke="#a9c6e6" stroke-width="2"/></g>`},
+CENTRO:{x:480,y:525},ZMAX:60,SMIN:.2,PUNTO:1,RADIO:9,PLEGAR:true,AJUSTE:(id,o)=>{o.s=Math.max(.2,Math.min(7,cerca[id]*.42))},FRASES:frases(0,25,90,200,350,600),FACIL:id=>conocidas.has(id),
+TITULO:'¿Cuánta Argentina sabés?',INTRO:'600 ciudades de más de 10.000 habitantes, 23 minutos. Si un nombre se repite, se marcan todas juntas.',PIDE:'Escribí una ciudad',TODOS:'¡Toda la Argentina!',NOHAY:'No está en esta lista',COMPLETO:'¡Provincia completa!',ALT:'Mapa de la Argentina con sus ciudades',
+TINTAS:regiones.map(([n,c])=>`<span><i style="background:${c}"></i>${n}</span>`).join(''),alCambiar:alCambiar('terra-argentea')});
+
+juegos['tuttos-fructis']=crearTuttos({ID:'tuttos-fructis',CLAVE:'draco:tuttos-fructis',NOMBRE:'Tuttos Fructis',AMIGOS:'https://macamilmar.github.io/draco/',FRASES:frases(0,1,2,3,4,5).reverse().map(f=>f[1]),alCambiar:alCambiar('tuttos-fructis')});
+
+// Los datos de Firebase no son secretos: lo que se puede leer y escribir lo deciden las reglas de la base
+juegos['tuttos-amigos']=crearAmigos({ID:'tuttos-amigos',NOMBRE:'Tuttos Fructis',URL:'https://macamilmar.github.io/draco/',FRASES:frases(0,1,2,3,4,5).reverse().map(f=>f[1]),partida:juegos['tuttos-fructis'].partida,
+CONFIG:{apiKey:'AIzaSyAgidxOvJ0uQIQ8L9uw2dBwO_n6vzAEWgk',authDomain:'draco-ludens.firebaseapp.com',databaseURL:'https://draco-ludens-default-rtdb.firebaseio.com',projectId:'draco-ludens',appId:'1:574426025806:web:c7f2655aac1a36968d581f'}});
+
+const ver=()=>{const h=location.hash.slice(1),sala=/^sala-([a-z2-9]{6})$/i.exec(h)?.[1].toUpperCase(),a=sala?'tuttos-amigos':h,j=juegos[a];for(const k in juegos)if(k!==a)juegos[k].ocultar();$('libro').hidden=!!j;j?.mostrar(sala);scrollTo(0,0)};
+document.querySelectorAll('a[href^="#"]').forEach(k=>k.onclick=e=>{e.preventDefault();location.hash=k.getAttribute('href');ver()});
+addEventListener('hashchange',ver);
+const arrancar=d=>{for(const k in juegos)juegos[k].cargar(d?.juegos?.[k]||(k==='mappa-mundi'&&d?.S?d:null));ver()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({juegos:Object.fromEntries(Object.entries(juegos).map(([k,j])=>[k,j.estado()]))}));
+if(hot?.ready)hot.ready(arrancar);else arrancar(hot?.data);
+}</script>
+</body></html>
