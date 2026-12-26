@@ -91,6 +91,7 @@ ${linea('musica','Música')}${linea('sonidos','Sonidos')}<label class="linea"><s
 <details><summary>Mappa Mundi y Terra Argentea</summary><p>Escribí todos los lugares que sepas antes de que se vacíe el reloj. Se marcan solos en el mapa. No importan las tildes ni las mayúsculas, y tenés 5 pistas.</p></details>
 <details><summary>Tuttos Fructis</summary><p>Elegí los temas, frená la letra y llená los casilleros. La palabra única vale 10, la repetida 5 y la vacía 0. Al cerrar cada letra podés anular las muy truchas.</p></details>
 <details><summary>Tuttos Fructis con amigos</summary><p>Creá una sala y mandá el link. El primero que llena todo grita ¡Basta! y corta para todos. Después se ven las respuestas: si objetás una y los demás están de acuerdo, se anula. En la sala de espera se puede prender la regla de los 20 puntos. La sala guarda quién ganó cada partida: vuelvan con el mismo link.</p></details>
+<details><summary>AM / PM</summary><p>Mirtha Legrand nació el 23 de febrero de 1927. Si el hecho pasó antes, tocá AM. Si pasó después, PM. Tenés 10 segundos por hecho y tres rosas: cada error te marchita una. Los hechos se acercan cada vez más a 1927.</p></details>
 <h3>Comentarios y sugerencias</h3><div class="buzon"></div></div>`;
 document.body.append(menu);const Q=s=>menu.querySelector(s);
 menu.querySelectorAll('[data-k]').forEach(c=>c.onchange=()=>{const k=c.dataset.k;A[k]=c.checked;guardar();aplicar();despertar();volumenes();if(k==='musica')c.checked?tocar():callar();if(k==='sonidos'&&c.checked)suena('burbuja')});
