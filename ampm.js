@@ -176,7 +176,7 @@ window.MESA_AMPM=`<svg class="mesa" viewBox="0 0 400 240" role="img" aria-label=
 <g><path d="M304 160C300 146 296 140 290 132M314 160V126M324 160C328 146 332 142 340 134" fill="none" stroke="#2f6646" stroke-width="5"/><path d="M298 158H330L326 192H302z" fill="#7db9e0"/><g fill="#d1492e"><circle cx="289" cy="128" r="11"/><circle cx="314" cy="118" r="12"/><circle cx="341" cy="130" r="11"/></g><path d="M284 128q5-6 10 0q-4 5-8 1M309 118q5-6 11 0q-5 6-9 1M336 130q5-6 10 0q-4 5-8 1" fill="none" stroke-width="2"/></g>
 <ellipse cx="204" cy="200" rx="34" ry="9" fill="#f6e9c9"/><ellipse cx="204" cy="198" rx="20" ry="5" fill="#e6b63c"/><path d="M362 192V174M352 192H372M352 152H372C372 166 368 174 362 174S352 166 352 152z" fill="#cfe0e4"/></g></svg>`;
 
-window.crearAmpm=({ID,CLAVE,NOMBRE,FRASES,alCambiar})=>{
+window.crearAmpm=({ID,CLAVE,NOMBRE,FRASES,AMIGOS,alCambiar})=>{
 const {anio,lado,remate,elegir}=REGLAS_AMPM,TIEMPO=10000,VIDAS=3,esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),azar=l=>l[Math.random()*l.length|0],plural=(n,a,b)=>`${n} ${n===1?a:b}`;
 const R=document.createElement('div');R.hidden=true;R.className='pantalla ampm';
 R.innerHTML=`<style>
@@ -192,7 +192,7 @@ R.innerHTML=`<style>
 .ampm .lado{min-height:118px;padding:10px 6px;color:#fff9e8;border:3px solid var(--tinta);border-radius:5px;box-shadow:0 5px 0 var(--tinta);font:400 58px/1 "Pirata One",serif;cursor:pointer;touch-action:manipulation}.ampm .lado small{display:block;margin-top:4px;font:700 17px/1.2 Alegreya,serif}
 .ampm .lado:active{transform:translateY(5px);box-shadow:none}.ampm .lado.am{background:var(--berm)}.ampm .lado.pm{background:var(--verde)}
 .ampm .veredicto{font:400 40px/1.05 "Pirata One",serif}.ampm .veredicto.si{color:#2f6646}.ampm .veredicto.no{color:#a3200c}
-.ampm .par{margin-top:18px}.ampm .total{font:400 60px/1 "Pirata One",serif;color:var(--berm);margin:6px 0}
+.ampm .par{margin-top:18px}.ampm .amigar{display:inline-flex;align-items:center;text-decoration:none}.ampm .total{font:400 60px/1 "Pirata One",serif;color:var(--berm);margin:6px 0}
 .ampm .rollo li{flex:1 1 100%;text-align:left}.ampm .rollo li b{font:400 21px "Pirata One",serif;margin-right:8px}.ampm .rollo li.no{text-decoration:none}
 @media(max-height:660px){.ampm .hecho{min-height:138px;padding-block:14px}.ampm .lado{min-height:92px;font-size:46px}}
 </style>
@@ -224,7 +224,7 @@ const pausar=()=>{if(S.fase!=='pregunta')return;S.resta=resta();S.fase='pausa';s
 const reloj=()=>{const r=resta(),k=r/TIEMPO,s=Math.ceil(r/1000);$('segundos').textContent=s;$('reloj').classList.toggle('poco',S.fase==='pregunta'&&s<=3);$('ar1').setAttribute('y',8+15*(1-k));$('ar1').setAttribute('height',15*k);$('ab1').setAttribute('y',41-16*(1-k));$('ab1').setAttribute('height',16*(1-k));
 if(S.fase==='pregunta'&&s<ultimo){ultimo=s;if(s<=3&&s>0&&!R.hidden)window.AMBIENTE?.suena('tic')}};
 const pantallas={
-inicio:()=>`${MESA_AMPM}<h2>¿Antes o después de Mirtha?</h2>${NACIO}<p style="margin-top:10px">Te tiramos un hecho de la historia. <b>AM</b> es antes de Mirtha y <b>PM</b> es post Mirtha. Tenés 10 segundos y 3 rosas: cada error te marchita una.</p>${rec?`<p style="margin-top:8px"><b>Tu récord: ${plural(rec,'acierto','aciertos')}.</b></p>`:''}<div class="par"><button type="button" class="boton empezar">Empezar</button></div>`,
+inicio:()=>`${MESA_AMPM}<h2>¿Antes o después de Mirtha?</h2>${NACIO}<p style="margin-top:10px">Te tiramos un hecho de la historia. <b>AM</b> es antes de Mirtha y <b>PM</b> es post Mirtha. Tenés 10 segundos y 3 rosas: cada error te marchita una.</p>${rec?`<p style="margin-top:8px"><b>Tu récord: ${plural(rec,'acierto','aciertos')}.</b></p>`:''}<div class="par"><button type="button" class="boton empezar">Empezar</button><a class="sec amigar" ${window.crearAmpmAmigos?'href="#am-pm-amigos"':`href="${AMIGOS}#am-pm-amigos" target="_blank" rel="noopener"`}>Jugar con amigos</a></div>`,
 pregunta:()=>`${NACIO}<div class="hecho"><p>${esc(HECHOS[S.i][1])}…</p></div><div class="lados"><button type="button" class="lado am" data-l="AM">AM<small>antes de Mirtha</small></button><button type="button" class="lado pm" data-l="PM">PM<small>post Mirtha</small></button></div><div class="par"><button type="button" class="sec pausa">Pausar</button></div>`,
 respuesta:()=>{const h=HECHOS[S.i],x=S.hechas.at(-1),l=lado(h),v=vidas();return`<p class="veredicto ${x.ok?'si':'no'}" role="status">${S.dicho}</p><div class="hecho"><div><p>${esc(h[1])}</p><p class="anio">${anio(h)}</p><p class="remate"><b>${l==='AM'?'Antes de Mirtha':'Post Mirtha'}.</b> ${remate(h)}</p></div></div><div class="par"><button type="button" class="boton seguir">${v>0&&S.hechas.length<HECHOS.length?'Siguiente':'Ver el final'}</button></div>`},
 pausa:()=>`<h2>En pausa</h2><p>Llevás ${plural(aciertos(),'acierto','aciertos')} y ${vidas()===1?'te queda 1 rosa':`te quedan ${vidas()} rosas`}.</p><div class="par"><button type="button" class="boton volverajugar">Seguir jugando</button><button type="button" class="sec dejar">${seguro?'Sí, terminar':'Terminar la partida'}</button></div>`,

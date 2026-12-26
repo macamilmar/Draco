@@ -15,6 +15,7 @@ ahora:()=>Date.now()+desfase,escuchar(p,fn,mal){const r=ref(p),f=r.on('value',s=
 leer:p=>ref(p).get().then(s=>s.val()),poner:(p,v)=>ref(p).set(v),cambiar:(p,fn)=>ref(p).transaction(fn,undefined,false).then(r=>r.committed),
 alCaer:(p,v)=>ref(p).onDisconnect().set(v),olvidarCaida:p=>ref(p).onDisconnect().cancel(),conexion:fn=>{const r=ref('.info/connected'),f=r.on('value',s=>fn(!!s.val()));return()=>r.off('value',f)}}};
 
+window.redFirebase=redFirebase;
 window.crearAmigos=({ID,NOMBRE,URL,FRASES,CONFIG,partida})=>{
 const red=window.RED_PRUEBA||redFirebase(CONFIG),MIN=5,VOTO=20000,PREVIA=3500,GRACIA=2500,LETRAS_COD='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),plural=(n,a,b)=>`${n} ${n===1?a:b}`,suma=l=>l.reduce((a,b)=>a+b,0);
@@ -107,7 +108,7 @@ const soltarTodo=()=>{soltar.forEach(f=>f());soltar=[];pidiendo={}};
 const hash=h=>{if(location.hash!==h)history.replaceState(null,'',h)};
 const entrarSala=async(c,n,nueva)=>{if(ocupado)return;ocupado=true;fallo('');memoria('draco:apodo',n);vista(true);
 try{yo=await red.entrar();cod=c;const e=await red.leer(base()+'estado');
-if(nueva){if(e){ocupado=false;return crear(n)}await red.poner(base()+'estado',{fase:'espera',creada:red.TS,p:1,r:0,...nueva})}else if(!e){cod='';ocupado=false;if(memoria('draco:grupo')===c)memoria('draco:grupo','');fallo(`No encontré la sala ${c}. Fijate si está bien el código.`);return vista(true)}
+if(nueva){if(e){ocupado=false;return crear(n)}await red.poner(base()+'estado',{fase:'espera',creada:red.TS,p:1,r:0,...nueva})}else if(!e){cod='';ocupado=false;if(memoria('draco:grupo')===c)memoria('draco:grupo','');fallo(`No encontré la sala ${c}. Fijate si está bien el código.`);return vista(true)}else if(e.juego){cod='';ocupado=false;vista(true);location.hash='#mirtha-'+c;return}
 const antes=(await red.leer(base()+'jugadores'))?.[yo];await red.poner(base()+'jugadores/'+yo,{n,t:antes?.t||red.TS,c:true});
 memoria('draco:sala',c);pedido='';entrado=true;if(!R.hidden)hash('#sala-'+c);
 soltarTodo();E=null;J={};B={};O={};Rx={};Ch={};visto=+memoria('draco:chat-'+c)||0;eligiendo='';resp={};const oir=(p,fn)=>soltar.push(red.escuchar(base()+p,v=>{fn(v);vista()},()=>fallo('Se cortó la conexión con la sala.')));
