@@ -37,16 +37,30 @@ R.innerHTML=`<style>
 .amigos .juicio .par{margin-top:10px}.amigos .juicio .sec{color:var(--tinta)}
 .amigos .tabla{list-style:none;margin:14px 0 0;padding:0}.amigos .tabla li{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #2c1d1255;font-size:20px;font-weight:700}.amigos .tabla span{flex:1;overflow-wrap:anywhere}.amigos .tabla b{font:400 32px/1 "Pirata One",serif;color:var(--berm)}
 .amigos details.cuadro>summary{margin:0}
+.amigos .reac{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px}.amigos .reac:empty{display:none}
+.amigos .reac button,.amigos .reac span.chapa{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 10px;background:var(--perg);border:1.5px solid var(--tinta);border-radius:18px;font:700 16px/1 Alegreya,serif;cursor:pointer}.amigos .reac span.chapa{cursor:default}
+.amigos .reac .mia{background:var(--oro)}.amigos .reac .elegir{font-size:20px;min-width:44px;min-height:44px;border-radius:22px;justify-content:center}.amigos .reac .mas{background:none;border-style:dashed;font-weight:400}
+.amigos .premio{margin-top:18px;padding:14px 16px;background:var(--verde);color:#fff9e8;border:2px solid var(--tinta);outline:3px solid var(--oro);outline-offset:-7px;border-radius:3px;text-align:center;line-height:1.35}.amigos .premio strong{display:block;font:700 26px/1.2 Almendra,serif;overflow-wrap:anywhere}
+.amigos .globo{position:fixed;right:14px;bottom:18px;z-index:6;min-height:50px;padding:0 18px;background:var(--lapis);color:var(--perg);border:2px solid var(--tinta);outline:3px solid var(--oro);outline-offset:-6px;border-radius:26px;font-weight:700;box-shadow:0 3px 0 var(--tinta);cursor:pointer}.amigos .globo.alto{bottom:150px}
+.amigos .globo b{display:inline-block;min-width:24px;margin-left:8px;padding:2px 6px;background:var(--berm);border-radius:12px;font-size:15px}.amigos .globo b:empty{display:none}
+.amigos .charla{position:fixed;left:0;right:0;top:var(--arriba,0);height:var(--alto,100%);z-index:20;display:flex;flex-direction:column;max-width:620px;margin:auto;background:var(--perg);border:3px solid var(--tinta);outline:4px solid var(--oro);outline-offset:-7px;padding:12px 16px 14px}
+.amigos .charla header{display:flex;align-items:center;justify-content:space-between}.amigos .charla h2{font-size:30px}.amigos .cerrarchat{width:44px;height:44px;background:none;border:0;font:700 32px/1 Alegreya,serif;cursor:pointer}
+.amigos .dichos{flex:1;list-style:none;margin:6px 0 10px;padding:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:7px}.amigos .dichos li{max-width:85%;align-self:flex-start;padding:6px 12px 7px;background:#fdf5df;border:1.5px solid var(--tinta);border-radius:4px 14px 14px 14px;line-height:1.3;overflow-wrap:anywhere}.amigos .dichos li:first-child{margin-top:auto}
+.amigos .dichos small{display:block;font-size:14px;font-weight:700;color:#8a2a16}.amigos .dichos .propio-dicho{align-self:flex-end;background:#dcebd9;border-radius:14px 4px 14px 14px}.amigos .dichos .nadie{align-self:center;background:none;border:0;text-align:center}
+.amigos main{padding-bottom:76px}
+.amigos .decir{display:flex;gap:10px}.amigos .decir .boton{padding-inline:16px}
 </style>
 <div class="barra"><div class="w"><div class="fila"><h1>${NOMBRE}</h1><a class="volver" href="#libro">Volver al libro</a></div>
 <div class="fila enjuego" hidden><span class="capital"></span><span class="avance"></span><div class="reloj"><span class="hora"></span></div></div></div></div>
+<button type="button" class="globo" hidden>Chat<b></b></button>
+<section class="charla" aria-label="Chat de la sala" hidden><header><h2>Chat de la sala</h2><button type="button" class="cerrarchat" aria-label="Cerrar el chat">×</button></header><ol class="dichos" aria-live="polite"></ol><form class="decir"><input class="campo" id="amigos-chat" maxlength="200" autocomplete="off" enterkeyhint="send" aria-label="Escribí un mensaje" placeholder="Escribí un mensaje"><button class="boton">Enviar</button></form></section>
 <main class="w"><div class="cuerpo"></div><p class="fallo" role="alert"></p><div class="mando"><div class="dragon"></div><h2 class="frase"></h2></div></main><div class="vina"></div>`;
 document.body.append(R);const $=c=>R.querySelector('.'+c);
 $('dragon').append(document.querySelector('.tapa .mini').cloneNode(true));const dragon=$('dragon').firstChild;
 $('reloj').insertAdjacentHTML('afterbegin',document.querySelector('.tuttos:not(.amigos) .reloj svg').outerHTML.replaceAll('-tuttos-fructis','-'+ID));
 
 // ---------- estado ----------
-let yo='',cod='',pedido='',E=null,J={},B={},O={},resp={},mias=[],miClave='',soltar=[],pidiendo={},conectado=true,ocupado=false,borrador='',codigo='',pintada='',enviar=0,giro=0,entrado=false;
+let yo='',cod='',pedido='',E=null,J={},B={},O={},Rx={},Ch={},visto=0,eligiendo='',avisada='',ultimoDicho=0,resp={},mias=[],miClave='',soltar=[],pidiendo={},conectado=true,ocupado=false,borrador='',codigo='',pintada='',enviar=0,giro=0,entrado=false;
 const base=()=>'salas/'+cod+'/',K=(e=E)=>`p${e.p}r${e.r}`,jug=()=>Object.entries(J).map(([u,x])=>({u,...x})).sort((a,b)=>a.t-b.t||(a.u<b.u?-1:1)),vivos=()=>jug().filter(x=>x.c);
 const nombre=u=>u===yo?'vos':J[u]?.n||'alguien',ahora=()=>red.ahora(),fallo=t=>$('fallo').textContent=t||'';
 const cambiar=fn=>red.cambiar(base()+'estado',e=>{if(!e)return e;const c=JSON.parse(JSON.stringify(e));return fn(c)===false?undefined:c}).catch(()=>fallo('No se pudo guardar. Fijate si tenés internet.'));
@@ -89,9 +103,9 @@ try{yo=await red.entrar();cod=c;const e=await red.leer(base()+'estado');
 if(nueva){if(e){ocupado=false;return crear(n)}await red.poner(base()+'estado',{fase:'espera',creada:red.TS,p:1,r:0,...nueva})}else if(!e){cod='';ocupado=false;fallo(`No encontré la sala ${c}. Fijate si está bien el código.`);return vista(true)}
 const antes=(await red.leer(base()+'jugadores'))?.[yo];await red.poner(base()+'jugadores/'+yo,{n,t:antes?.t||red.TS,c:true});
 memoria('draco:sala',c);pedido='';entrado=true;if(!R.hidden)hash('#sala-'+c);
-soltarTodo();E=null;J={};B={};O={};resp={};const oir=(p,fn)=>soltar.push(red.escuchar(base()+p,v=>{fn(v);vista()},()=>fallo('Se cortó la conexión con la sala.')));
+soltarTodo();E=null;J={};B={};O={};Rx={};Ch={};visto=+memoria('draco:chat-'+c)||0;eligiendo='';resp={};const oir=(p,fn)=>soltar.push(red.escuchar(base()+p,v=>{fn(v);vista()},()=>fallo('Se cortó la conexión con la sala.')));
 await new Promise(ok=>{let f=2;const una=()=>--f||ok();let a=1,b=1;oir('jugadores',v=>{J=v||{};if(a){a=0;una()}});oir('estado',v=>{if(!v&&E){soltarTodo();E=null;cod='';entrado=false;memoria('draco:sala','');fallo('La sala se cerró.');return}E=v;revelar();if(b){b=0;una()}})});
-oir('basta',v=>{B=v||{};const k=E&&K();if(k&&B[k]&&E.fase==='juego')mandar()});oir('objeciones',v=>O=v||{});
+oir('basta',v=>{B=v||{};const k=E&&K();if(k&&B[k]&&E.fase==='juego')mandar()});oir('objeciones',v=>O=v||{});oir('reacciones',v=>Rx=v||{});soltar.push(red.escuchar(base()+'chat',v=>{Ch=v||{};pintarChat()},()=>{}));
 let primera=true;soltar.push(red.conexion(async x=>{conectado=x;if(x){const p=base()+'jugadores/'+yo+'/c';await red.alCaer(p,false);if(!primera)await red.poner(p,true).catch(()=>{})}primera=false;vista()}));
 }catch(e){console.warn(e);cod='';fallo(`No me pude conectar. Fijate si tenés internet y probá de nuevo. (${String(e?.code||e?.message||e).slice(0,140)})`)}ocupado=false;vista(true)};
 const crear=n=>{const c=Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>LETRAS_COD[x%LETRAS_COD.length]).join('');return entrarSala(c,n,partida())};
@@ -102,6 +116,27 @@ const revelar=()=>{if(!E)return;for(const k of jugadas())if(!pidiendo[k]){pidien
 const mandar=()=>{clearTimeout(enviar);enviar=0;if(!E||E.fase!=='juego'||miClave!==cod+K())return;red.poner(base()+'resp/'+K()+'/'+yo,mias.map(x=>x.trim().slice(0,80))).catch(()=>{})};
 const anotar=()=>memoria('draco:borrador',JSON.stringify([miClave,mias]));
 addEventListener('pagehide',mandar);document.addEventListener('visibilitychange',()=>{if(document.hidden)mandar()});
+
+// ---------- reacciones ----------
+const CARAS=['😂','🔥','🤨','👏'],reaccion=(k,o)=>{const c={};for(const u in Rx[k]?.[o]||{}){const e=Rx[k][o][u];if(CARAS.includes(e))(c[e]??=[]).push(u)}return c};
+const chapas=(k,o,puedo)=>{const c=reaccion(k,o),hay=CARAS.filter(e=>c[e]);if(!puedo)return`<div class="reac">${hay.map(e=>`<span class="chapa">${e} ${c[e].length}</span>`).join('')}</div>`;
+return`<div class="reac">${eligiendo===o?CARAS.map(e=>`<button type="button" class="elegir${c[e]?.includes(yo)?' mia':''}" data-a="cara" data-o="${o}" data-e="${e}" aria-label="Reaccionar con ${e}">${e}</button>`).join(''):hay.map(e=>`<button type="button" class="${c[e].includes(yo)?'mia':''}" data-a="cara" data-o="${o}" data-e="${e}" aria-label="${e}, ${c[e].length}">${e} ${c[e].length}</button>`).join('')+`<button type="button" class="mas" data-a="elegir" data-o="${o}">${hay.length?'+':'Reaccionar'}</button>`}</div>`};
+// La respuesta que más 😂 juntó en la partida
+const graciosa=()=>{let m=null;for(const k of jugadas())for(const o in Rx[k]||{}){const n=reaccion(k,o)['😂']?.length||0,p=o.lastIndexOf('_'),u=o.slice(0,p),i=+o.slice(p+1),t=de(k,u)[i];if(n&&t&&J[u]&&temas()[i]&&(!m||n>m.n))m={n,t,quien:J[u].n,tema:temas()[i].n}}return m};
+
+// ---------- chat ----------
+const CON_CHAT=['espera','ronda','fin'],dichos=()=>Object.values(Ch).filter(x=>x&&typeof x.t==='string').sort((a,b)=>a.f-b.f).slice(-80);
+const pintarChat=()=>{const l=dichos(),abierto=!$('charla').hidden,s=sub(),va=!!E&&CON_CHAT.includes(s);if(abierto&&!va)$('charla').hidden=true;
+if(abierto&&va){visto=l.at(-1)?.f||visto;memoria('draco:chat-'+cod,String(visto));const d=$('dichos'),abajo=d.scrollHeight-d.scrollTop-d.clientHeight<60;
+d.innerHTML=l.length?l.map((x,i)=>`<li class="${x.u===yo?'propio-dicho':''}">${x.u!==yo&&l[i-1]?.u!==x.u?`<small>${esc(J[x.u]?.n||'Alguien')}</small>`:''}${esc(x.t)}</li>`).join(''):'<li class="nadie">Todavía nadie dijo nada.</li>';if(abajo||l.at(-1)?.u===yo)d.scrollTop=d.scrollHeight}
+const n=l.filter(x=>x.f>visto&&x.u!==yo).length;$('globo').hidden=!va||!$('charla').hidden;$('globo').classList.toggle('alto',s==='espera');$('globo').querySelector('b').textContent=n?(n>9?'9+':n):''};
+// El chat ocupa solo lo que deja libre el teclado
+const acomodar=()=>{const v=window.visualViewport;if(!v)return;$('charla').style.setProperty('--arriba',v.offsetTop+'px');$('charla').style.setProperty('--alto',v.height+'px');const d=$('dichos');d.scrollTop=d.scrollHeight};
+visualViewport?.addEventListener('resize',acomodar);visualViewport?.addEventListener('scroll',acomodar);
+$('globo').onclick=()=>{$('charla').hidden=false;acomodar();pintarChat();$('dichos').scrollTop=1e6};$('cerrarchat').onclick=()=>{$('charla').hidden=true;pintarChat()};
+const decir=async e=>{e.preventDefault();const i=document.getElementById('amigos-chat'),t=i.value.trim();if(!t||!E||Date.now()-ultimoDicho<600)return;ultimoDicho=Date.now();i.value='';
+try{await red.poner(base()+'chat/'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),{u:yo,t,f:red.TS})}catch{if(!i.value)i.value=t;i.placeholder='No se envió, probá de nuevo'}};
+$('decir').onsubmit=decir;
 
 // ---------- pantallas ----------
 const LINK=()=>URL+'#sala-'+cod;
@@ -120,13 +155,15 @@ const jugar=()=>`<div class="casilleros">${temas().map((t,i)=>`<div class="casil
 const cerrando=()=>{const b=B[K()];return`<div class="centro"><h2>${b?b.u===yo?'¡Basta! Lo gritaste vos':`¡Basta! Lo gritó ${esc(J[b.u]?.n||'alguien')}`:'Se vació el reloj'}</h2><p>Juntando las respuestas de todos…</p></div>`};
 const ronda=()=>{const k=K(),l=E.ls[k],pts=puntosDe(k),s=nulas(k),g=participantes(k),pen=pendientes(k),T=temas(),juicio=pen[0];
 let h=`<h2>Letra <span class="ele">${l}</span>: a ver qué pusieron</h2><p>${E.basta?E.basta===yo?'Cortaste vos.':`Cortó ${esc(J[E.basta]?.n||'alguien')}.`:'Se vació el reloj.'} Tocá "Objetar" si algo no va. Se anula si los demás están de acuerdo.</p>`;
-if(juicio){const[o,x]=juicio,a=autores(k,o),voto=votantes(k,o,x).includes(yo),ya=x.v?.[yo]!==undefined;h+=`<div class="juicio" role="status"><b>${esc(x.por===yo?'Objetaste':(J[x.por]?.n||'Alguien')+' objeta')} "${esc(de(k,a.u)[a.i])}"</b>${a.u===yo?', que pusiste vos,':` de ${esc(nombre(a.u))}`} en ${esc(T[a.i].n)}. <span class="falta-voto"></span>${voto&&!ya?`<div class="par"><button type="button" class="sec" data-a="votar" data-o="${o}" data-v="1">Se anula</button><button type="button" class="sec" data-a="votar" data-o="${o}" data-v="0">Vale</button></div>`:`<br>${ya?'Ya votaste.':'Votan los demás.'}`}${pen.length>1?`<br>Después hay ${plural(pen.length-1,'objeción','objeciones')} más.`:''}</div>`}
+if(juicio){const[o,x]=juicio,a=autores(k,o),voto=votantes(k,o,x).includes(yo),ya=x.v?.[yo]!==undefined;if(voto&&!ya&&avisada!==k+o){avisada=k+o;$('charla').hidden=true}h+=`<div class="juicio" role="status"><b>${esc(x.por===yo?'Objetaste':(J[x.por]?.n||'Alguien')+' objeta')} "${esc(de(k,a.u)[a.i])}"</b>${a.u===yo?', que pusiste vos,':` de ${esc(nombre(a.u))}`} en ${esc(T[a.i].n)}. <span class="falta-voto"></span>${voto&&!ya?`<div class="par"><button type="button" class="sec" data-a="votar" data-o="${o}" data-v="1">Se anula</button><button type="button" class="sec" data-a="votar" data-o="${o}" data-v="0">Vale</button></div>`:`<br>${ya?'Ya votaste.':'Votan los demás.'}`}${pen.length>1?`<br>Después hay ${plural(pen.length-1,'objeción','objeciones')} más.`:''}</div>`}
 h+=T.map((t,i)=>`<section class="cuadro"><h3>${esc(t.n)}</h3><ul>${g.map(x=>{const r=de(k,x.u)[i],v=valeLetra(r,l,t.art),an=s.has(x.u+'_'+i),p=pts[x.u][i],o=x.u+'_'+i,vista=Object.keys(O[k]||{}).find(q=>{const a=autores(k,q);return a.i===i&&a.todos.includes(x.u)});
-return`<li class="${an?'nula':''}"><div><span>${esc(x.n)}${x.u===yo?' (vos)':''}</span>${r?`<strong>${esc(r)}</strong>`:'<em>Vacío</em>'}${r&&!v?`<em> No va con ${l}</em>`:an?'<em> Anulada</em>':vista&&E.anul?.[k]?.[vista]===false?' La salvaron':p===5?' Repetida':''}</div>${v&&!vista&&x.u!==yo&&g.length>1?`<button type="button" class="anular" data-a="objetar" data-o="${o}" aria-label="Objetar ${esc(r)}">Objetar</button>`:'<i></i>'}<b>${p}</b></li>`}).join('')}</ul></section>`).join('');
+return`<li class="${an?'nula':''}"><div><span>${esc(x.n)}${x.u===yo?' (vos)':''}</span>${r?`<strong>${esc(r)}</strong>`:'<em>Vacío</em>'}${r&&!v?`<em> No va con ${l}</em>`:an?'<em> Anulada</em>':vista&&E.anul?.[k]?.[vista]===false?' La salvaron':p===5?' Repetida':''}</div>${v&&!vista&&x.u!==yo&&g.length>1?`<button type="button" class="anular" data-a="objetar" data-o="${o}" aria-label="Objetar ${esc(r)}">Objetar</button>`:'<i></i>'}<b>${p}</b>${r?chapas(k,o,x.u!==yo):''}</li>`}).join('')}</ul></section>`).join('');
 return h+`<h3>Cómo van</h3>${posiciones()}<div class="par"><button type="button" class="boton" data-a="siguiente" ${pen.length?'disabled style="opacity:.5"':''}>${pen.length?'Falta terminar de votar':E.r>=E.letras?'Ver el final':'Siguiente letra'}</button><button type="button" class="sec" data-a="salir">Salir de la sala</button></div>`};
 const posiciones=()=>`<ol class="tabla">${tabla().map(x=>`<li><span>${esc(x.n)}${x.u===yo?' (vos)':''}</span><b>${x.pts}</b></li>`).join('')}</ol>`;
-const final=()=>{const t=tabla(),m=t[0]?.pts||0,g=t.filter(x=>x.pts===m),T=temas();return`<div class="centro"><h2>${!m?'Nadie sumó nada':g.length>1?'¡Empate!':g[0].u===yo?'¡Ganaste!':`Ganó ${esc(g[0].n)}`}</h2></div>${posiciones()}<div class="par"><button type="button" class="boton" data-a="otra">Jugar otra</button><button type="button" class="sec" data-a="salir">Salir de la sala</button></div><h3>Todo lo que pusieron</h3>
-${jugadas().map(k=>{const p=puntosDe(k),s=nulas(k),l=E.ls[k];return`<details class="cuadro"><summary>Letra&nbsp;<span class="ele">${l}</span></summary>${T.map((t,i)=>`<ul><li style="display:block"><b style="font-size:17px">${esc(t.n)}</b></li>${participantes(k).map(x=>{const r=de(k,x.u)[i];return`<li class="${s.has(x.u+'_'+i)?'nula':''}"><div><span>${esc(x.n)}</span>${r?`<strong>${esc(r)}</strong>`:'<em>Vacío</em>'}</div><i></i><b>${p[x.u][i]}</b></li>`}).join('')}</ul>`).join('')}</details>`}).join('')}`};
+const premio=()=>{const g=graciosa();return g?`<div class="premio">La más graciosa 😂<strong>${esc(g.t)}</strong>de ${esc(g.quien)}, en ${esc(g.tema)}</div>`:''};
+const resultado=()=>{const t=tabla(),g=graciosa();return`🐉 Tuttos Fructis\n${t.map((x,i)=>`${i+1}. ${x.n}: ${x.pts}`).join('\n')}${g?`\nLa más graciosa 😂: "${g.t}", de ${g.quien} (${g.tema})`:''}`};
+const final=()=>{const t=tabla(),m=t[0]?.pts||0,g=t.filter(x=>x.pts===m),T=temas();return`<div class="centro"><h2>${!m?'Nadie sumó nada':g.length>1?'¡Empate!':g[0].u===yo?'¡Ganaste!':`Ganó ${esc(g[0].n)}`}</h2></div>${posiciones()}${premio()}<div class="par"><button type="button" class="boton" data-a="otra">Jugar otra</button>${window.AMBIENTE?.compartir(resultado())||''}<button type="button" class="sec" data-a="salir">Salir de la sala</button></div><h3>Todo lo que pusieron</h3>
+${jugadas().map(k=>{const p=puntosDe(k),s=nulas(k),l=E.ls[k];return`<details class="cuadro"><summary>Letra&nbsp;<span class="ele">${l}</span></summary>${T.map((t,i)=>`<ul><li style="display:block"><b style="font-size:17px">${esc(t.n)}</b></li>${participantes(k).map(x=>{const r=de(k,x.u)[i];return`<li class="${s.has(x.u+'_'+i)?'nula':''}"><div><span>${esc(x.n)}</span>${r?`<strong>${esc(r)}</strong>`:'<em>Vacío</em>'}</div><i></i><b>${p[x.u][i]}</b>${r?chapas(k,x.u+'_'+i,false):''}</li>`}).join('')}</ul>`).join('')}</details>`}).join('')}`};
 
 const bien=()=>temas().filter((t,i)=>valeLetra(mias[i],E.l,t.art)).length;
 const revisar=(i,duro)=>{const c=R.querySelector(`.casillero[data-i="${i}"]`),x=(mias[i]||'').trim(),ok=valeLetra(x,E.l,temas()[i].art),mal=!!x&&!ok&&(duro||c.classList.contains('mal'));c.classList.toggle('bien',ok);c.classList.toggle('mal',mal);c.querySelector('.ojo').textContent=mal?(norm(x).length<2?'Muy cortita':`Tiene que empezar con ${E.l}`):''};
@@ -143,10 +180,10 @@ $('cuerpo').innerHTML=({puerta,espera,letra,previa,jugar,cerrando,ronda,fin:fina
 if(!nueva){R.querySelectorAll('details').forEach((d,i)=>d.open=!!ab[i]);const g=fid&&document.getElementById(fid);if(g){g.focus({preventScroll:true});try{g.setSelectionRange(cur,cur)}catch{}}}
 if(s==='jugar'){$('capital').textContent=E.l;conectarCampos();if(!R.hidden)R.querySelector('.casillero input').focus({preventScroll:true})}
 if(s==='letra')girar();else{clearInterval(giro);giro=0}
-R.querySelectorAll('form').forEach(f=>f.onsubmit=enviarForm);const n=$('nuevo')||$('apodo');if(n)n.oninput=()=>borrador=n.value;const c=$('cualcodigo');if(c)c.oninput=()=>codigo=c.value}
-if(nueva){pintada=id;if(!R.hidden){scrollTo(0,0);const S=window.AMBIENTE;if(s==='previa')S?.suena('sello');if(s==='cerrando'&&B[K()])S?.suena('campana');if(s==='fin'){S?.suena('dragon');S?.contar(R.querySelectorAll('.tabla b'))}}if(s!=='puerta'&&s!=='espera')fallo('')}
+$('cuerpo').querySelectorAll('form').forEach(f=>f.onsubmit=enviarForm);const n=$('nuevo')||$('apodo');if(n)n.oninput=()=>borrador=n.value;const c=$('cualcodigo');if(c)c.oninput=()=>codigo=c.value}
+if(nueva){pintada=id;eligiendo='';if(!R.hidden){scrollTo(0,0);const S=window.AMBIENTE;if(s==='previa')S?.suena('sello');if(s==='cerrando'&&B[K()])S?.suena('campana');if(s==='fin'){S?.suena('dragon');S?.contar(R.querySelectorAll('.tabla b'))}}if(s!=='puerta'&&s!=='espera')fallo('')}
 const m=E?jugadas().length*temas().length*10:0,mio=m?tabla().find(x=>x.u===yo)?.pts||0:0,d=m?[.1,.3,.5,.7,.9].filter(x=>mio/m>=x).length:0;dragon.dataset.d=d;$('frase').textContent=FRASES[d];
-if(E&&!conectado)fallo('Sin señal. Se reconecta solo.');else if($('fallo').textContent.startsWith('Sin señal'))fallo('');latir()};
+pintarChat();if(E&&!conectado)fallo('Sin señal. Se reconecta solo.');else if($('fallo').textContent.startsWith('Sin señal'))fallo('');latir()};
 const girar=()=>{const l=mezclar(LETRAS_TUTTOS.filter(x=>!(E.usadas||'').includes(x)));let i=0;clearInterval(giro);giro=setInterval(()=>{const g=$('giro');if(g&&!R.hidden)g.textContent=l[i=(i+1)%l.length]},matchMedia('(prefers-reduced-motion:reduce)').matches?220:65);$('giro').textContent=l[0]};
 
 const latir=()=>{if(!E)return;const s=$('cuentaatras');if(s)s.textContent=`Empieza en ${Math.max(1,Math.ceil((E.empieza-ahora())/1000))}…`;
@@ -167,12 +204,13 @@ sacar:()=>cambiar(e=>{const l=lista(e.temas);if(e.fase!=='espera'||l.length<=MIN
 azar:()=>{const ya=temas().map(t=>t.id),t=mezclar([...TEMAS_CASA,...TEMAS_CLASICOS].filter(t=>!ya.includes(t[0])))[0];if(t)agregar({id:t[0],n:t[1],art:t[3]?.art?1:0})},
 basta:()=>{if(bien()<temas().length)return;mandar();red.poner(base()+'basta/'+k,{u:yo,t:red.TS}).catch(()=>{})},
 objetar:()=>{b.disabled=true;red.poner(base()+`objeciones/${k}/${d.o}`,{por:yo,t:red.TS}).catch(()=>{})},
+elegir:()=>{eligiendo=eligiendo===d.o?'':d.o;vista()},cara:()=>{const p=`reacciones/${k}/${d.o}/${yo}`,ya=Rx[k]?.[d.o]?.[yo]===d.e;eligiendo='';vista();red.poner(base()+p,ya?null:d.e).catch(()=>fallo('No se pudo guardar la reacción.'))},
 votar:()=>red.poner(base()+`objeciones/${k}/${d.o}/v/${yo}`,d.v==='1').catch(()=>{})})[d.a]?.()});
 
 // Llega desde el link (#sala-CODIGO) o desde el botón "Jugar con amigos"
 const mostrar=c=>{R.hidden=false;if(entrado&&(!c||c===cod)){hash('#sala-'+cod);vista();return}
 if(c&&c!==cod){if(entrado)salir();pedido=c;const a=memoria('draco:apodo');if(a&&memoria('draco:sala')===c){entrarSala(c,a);return}}else pedido='';vista()};
-return{R,mostrar,ocultar:()=>{R.hidden=true},cargar(){vista()},estado:()=>null,
+return{R,mostrar,ocultar:()=>{R.hidden=true;$('charla').hidden=true},cargar(){vista()},estado:()=>null,
 comentar:async(t,n)=>{const u=await red.entrar();await red.poner(`comentarios/${u}/${Date.now().toString(36)}`,{t,n:n||'',f:red.TS})}};
 };
 }

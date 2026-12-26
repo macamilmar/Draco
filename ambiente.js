@@ -17,6 +17,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .giro.quieta{animation:sello .34s cubic-bezier(.3,1.5,.5,1)}@keyframes sello{from{transform:scale(1.55) rotate(-9deg);opacity:.3}70%{transform:scale(.95) rotate(1deg);opacity:1}}
 .velo:not([hidden]) .carta{animation:carta .3s ease-out}@keyframes carta{from{transform:translateY(16px) scale(.97);opacity:0}}
 .mini.salto{animation:salto .5s ease-out}@keyframes salto{40%{transform:scale(1.09) rotate(-2deg)}}
+.compartir{display:inline-flex;align-items:center;text-decoration:none}
 .menu{width:min(100% - 24px,520px);max-height:calc(100% - 32px);margin:auto;padding:0;background:var(--perg);color:var(--tinta);border:3px solid var(--tinta);outline:5px solid var(--oro);border-radius:2px;overflow:auto;overscroll-behavior:contain}
 .menu[open]{animation:carta .26s ease-out}.menu::backdrop{background:#152c57cc}
 .menu .hoja{padding:14px 18px 20px}.menu header{display:flex;align-items:center;justify-content:space-between}.menu h2{font-size:36px}.menu h3{font-size:27px;margin-top:20px}
@@ -57,6 +58,8 @@ const mirar=()=>{const libro=document.getElementById('libro'),pantallas=[...docu
 new MutationObserver(()=>{const a=libro.hidden?pantallas.find(p=>!p.hidden)||null:null;if(a===abierta)return;const antes=abierta;abierta=a;if(!listo)return;
 if(menu.open&&a)menu.close();if(antes&&a){hoja(false);return}hoja(!a);suena(a?'burbuja':'hoja')}).observe(document.body,{attributes:true,attributeFilter:['hidden'],subtree:true});
 for(const p of pantallas){const h=p.querySelector('.hora');let ult='';if(h)new MutationObserver(()=>{const t=h.textContent;if(t===ult)return;const antes=ult;ult=t;const m=/^00:(\d\d)$/.exec(t),s=m&&+m[1];if(!p.hidden&&s>0&&s<=10&&antes&&antes>t)suena('tic')}).observe(h,{childList:true,characterData:true,subtree:true});
+// En los mapas, el botón de compartir se suma a la tarjeta del final
+const velo=p.querySelector('.velo');if(velo){const sumar=()=>{const par=velo.querySelector('.par');if(par&&par.querySelector('.otra')&&!par.querySelector('.compartir'))par.insertAdjacentHTML('beforeend',compartir(`🐉 Hice ${p.querySelector('.cuenta').textContent} en ${p.querySelector('h1').textContent}, de Draco Ludens.`))};new MutationObserver(sumar).observe(velo,{childList:true});sumar()}
 for(const c of p.querySelectorAll('.velo,.cuerpo')){let habia=false;new MutationObserver(()=>{const hay=/nuevo récord/i.test(c.textContent);if(hay&&!habia&&!p.hidden)suena('dragon');habia=hay}).observe(c,{childList:true})}
 const d=p.querySelector('.dragon .mini');if(d)new MutationObserver(l=>{if(p.hidden||l[0].oldValue===d.dataset.d||+l[0].oldValue>=+d.dataset.d)return;d.classList.remove('salto');void d.getBoundingClientRect();d.classList.add('salto')}).observe(d,{attributes:true,attributeFilter:['data-d'],attributeOldValue:true})}
 const eng=`<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M12 2h4l.7 3.3 2.2.9 2.9-1.8 2.8 2.8-1.8 2.9.9 2.2L27 13v3l-3.3.7-.9 2.2 1.8 2.9-2.8 2.8-2.9-1.8-2.2.9L16 27h-4l-.7-3.3-2.2-.9-2.9 1.8-2.8-2.8 1.8-2.9-.9-2.2L1 16v-3l3.3-.7.9-2.2-1.8-2.9 2.8-2.8 2.9 1.8 2.2-.9z" fill="currentColor" stroke="#2c1d12" stroke-width="1.4" stroke-linejoin="round"/><circle cx="14" cy="14.5" r="4.6" fill="#1f3f7a" stroke="#2c1d12" stroke-width="1.4"/></svg>`;
@@ -64,7 +67,7 @@ for(const x of[document.querySelector('.tapa'),...pantallas.map(p=>p.querySelect
 if(location.hash==='#comentarios')abrir(true);setTimeout(()=>listo=true,400)};
 
 // ---------- menú ----------
-let op={};const menu=document.createElement('dialog');menu.className='menu';menu.setAttribute('aria-label','Menú y ajustes');
+let op={url:'https://macamilmar.github.io/Draco/'};const menu=document.createElement('dialog');menu.className='menu';menu.setAttribute('aria-label','Menú y ajustes');
 const linea=(k,t)=>`<label class="linea"><span>${t}</span><input type="checkbox" role="switch" id="ajuste-${k}" data-k="${k}"></label>`;
 menu.innerHTML=`<div class="hoja"><header><h2>Menú</h2><button type="button" class="cerrar" aria-label="Cerrar">×</button></header>
 ${linea('musica','Música')}${linea('sonidos','Sonidos')}<label class="linea"><span>Volumen</span><input type="range" id="ajuste-volumen" min="5" max="100" step="5"></label>${linea('animaciones','Animaciones')}
@@ -83,5 +86,7 @@ const buzon=()=>{const b=Q('.buzon');if(!op.comentar){b.innerHTML=`<p>Se escribe
 b.innerHTML=`<p>¿Qué le cambiarías? ¿Qué juego sumarías? Le llega solo a quien hizo la página.</p><form><textarea id="buzon-texto" maxlength="500" aria-label="Tu comentario" placeholder="Escribí tu comentario"></textarea><input class="firma" id="buzon-firma" maxlength="20" autocomplete="off" aria-label="Tu nombre, si querés" placeholder="Tu nombre, si querés"><button class="boton">Enviar</button><p class="respuesta" role="status"></p></form>`;
 const f=Q('form'),t=Q('textarea'),r=Q('.respuesta'),e=f.querySelector('button');f.onsubmit=async ev=>{ev.preventDefault();const x=t.value.trim();if(x.length<3){r.textContent='Escribí algo primero.';t.focus();return}
 e.disabled=true;r.textContent='Enviando…';try{await Promise.race([op.comentar(x,Q('.firma').value.trim()),new Promise((_,no)=>setTimeout(()=>no(new Error('tardó demasiado')),12000))]);t.value='';r.textContent='¡Gracias! Ya llegó.';suena('burbuja')}catch(z){console.warn(z);r.textContent=`No se pudo enviar. Tu texto sigue acá, probá en un rato. (${String(z?.code||z?.message||z).slice(0,80)})`}e.disabled=false}};
-window.AMBIENTE={suena,contar,iniciar:o=>{op=o;buzon();mirar()},audio:()=>({estado:ctx?.state,suena:!!pista,musica:gM?.gain.value,efectos:Object.keys(fx).length,pista:pista?.buffer?.duration})};
+// Botón para mandar un resultado por WhatsApp
+const seguro=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),compartir=t=>`<a class="sec compartir" target="_blank" rel="noopener" href="${seguro('https://wa.me/?text='+encodeURIComponent(t+'\n¿Te animás? '+op.url))}">Compartir</a>`;
+window.AMBIENTE={suena,contar,compartir,iniciar:o=>{op={...op,...o};buzon();mirar()},audio:()=>({estado:ctx?.state,suena:!!pista,musica:gM?.gain.value,efectos:Object.keys(fx).length,pista:pista?.buffer?.duration})};
 }
