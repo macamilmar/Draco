@@ -22,10 +22,10 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .menu[open]{animation:carta .26s ease-out}.menu::backdrop{background:#152c57cc}
 .menu .hoja{padding:14px 18px 20px}.menu header{display:flex;align-items:center;justify-content:space-between}.menu h2{font-size:36px}.menu h3{font-size:27px;margin-top:20px}
 .menu .cerrar{width:44px;height:44px;margin-right:-8px;background:none;border:0;font:700 32px/1 Alegreya,serif;cursor:pointer}
-.menu .linea{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:54px;border-bottom:1px solid #2c1d1255;font-weight:700;cursor:pointer}
-.menu input[type=checkbox]{appearance:none;flex:none;position:relative;width:58px;height:32px;margin:0;background:#d8c89f;border:2px solid var(--tinta);border-radius:17px;cursor:pointer;transition:background .15s}
-.menu input[type=checkbox]::after{content:"";position:absolute;top:2px;left:2px;width:24px;height:24px;box-sizing:border-box;background:#fdf5df;border:2px solid var(--tinta);border-radius:50%;transition:transform .15s}
-.menu input[type=checkbox]:checked{background:var(--verde)}.menu input[type=checkbox]:checked::after{transform:translateX(26px)}
+:is(.menu,.amigos) .linea{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:54px;border-bottom:1px solid #2c1d1255;font-weight:700;cursor:pointer}
+:is(.menu,.amigos) input[type=checkbox]{appearance:none;flex:none;position:relative;width:58px;height:32px;margin:0;background:#d8c89f;border:2px solid var(--tinta);border-radius:17px;cursor:pointer;transition:background .15s}
+:is(.menu,.amigos) input[type=checkbox]::after{content:"";position:absolute;top:2px;left:2px;width:24px;height:24px;box-sizing:border-box;background:#fdf5df;border:2px solid var(--tinta);border-radius:50%;transition:transform .15s}
+:is(.menu,.amigos) input[type=checkbox]:checked{background:var(--verde)}:is(.menu,.amigos) input[type=checkbox]:checked::after{transform:translateX(26px)}
 .menu input[type=range]{flex:1;max-width:230px;height:44px;accent-color:var(--berm)}
 .menu details{border-bottom:1px solid #2c1d1255}.menu summary{min-height:50px;display:flex;align-items:center;justify-content:space-between;font-weight:700;cursor:pointer;list-style:none}.menu summary::-webkit-details-marker{display:none}
 .menu summary::after{content:"";width:9px;height:9px;border:solid var(--tinta);border-width:0 3px 3px 0;transform:rotate(45deg);margin-right:6px}.menu details[open]>summary::after{transform:rotate(225deg)}.menu details p{padding-bottom:12px}
@@ -74,7 +74,7 @@ ${linea('musica','Música')}${linea('sonidos','Sonidos')}<label class="linea"><s
 <h3>Cómo se juega</h3>
 <details><summary>Mappa Mundi y Terra Argentea</summary><p>Escribí todos los lugares que sepas antes de que se vacíe el reloj. Se marcan solos en el mapa. No importan las tildes ni las mayúsculas, y tenés 5 pistas.</p></details>
 <details><summary>Tuttos Fructis</summary><p>Elegí los temas, frená la letra y llená los casilleros. La palabra única vale 10, la repetida 5 y la vacía 0. Al cerrar cada letra podés anular las muy truchas.</p></details>
-<details><summary>Tuttos Fructis con amigos</summary><p>Creá una sala y mandá el link. El primero que llena todo grita ¡Basta! y corta para todos. Después se ven las respuestas: si objetás una y los demás están de acuerdo, se anula.</p></details>
+<details><summary>Tuttos Fructis con amigos</summary><p>Creá una sala y mandá el link. El primero que llena todo grita ¡Basta! y corta para todos. Después se ven las respuestas: si objetás una y los demás están de acuerdo, se anula. En la sala de espera se puede prender la regla de los 20 puntos. La sala guarda quién ganó cada partida: vuelvan con el mismo link.</p></details>
 <h3>Comentarios y sugerencias</h3><div class="buzon"></div></div>`;
 document.body.append(menu);const Q=s=>menu.querySelector(s);
 menu.querySelectorAll('[data-k]').forEach(c=>c.onchange=()=>{const k=c.dataset.k;A[k]=c.checked;guardar();aplicar();despertar();volumenes();if(k==='musica')c.checked?tocar():callar();if(k==='sonidos'&&c.checked)suena('burbuja')});
