@@ -93,7 +93,7 @@ soltarTodo();E=null;J={};B={};O={};resp={};const oir=(p,fn)=>soltar.push(red.esc
 await new Promise(ok=>{let f=2;const una=()=>--f||ok();let a=1,b=1;oir('jugadores',v=>{J=v||{};if(a){a=0;una()}});oir('estado',v=>{if(!v&&E){soltarTodo();E=null;cod='';entrado=false;memoria('draco:sala','');fallo('La sala se cerró.');return}E=v;revelar();if(b){b=0;una()}})});
 oir('basta',v=>{B=v||{};const k=E&&K();if(k&&B[k]&&E.fase==='juego')mandar()});oir('objeciones',v=>O=v||{});
 let primera=true;soltar.push(red.conexion(async x=>{conectado=x;if(x){const p=base()+'jugadores/'+yo+'/c';await red.alCaer(p,false);if(!primera)await red.poner(p,true).catch(()=>{})}primera=false;vista()}));
-}catch(e){console.warn(e);cod='';fallo('No me pude conectar. Fijate si tenés internet y probá de nuevo.')}ocupado=false;vista(true)};
+}catch(e){console.warn(e);cod='';fallo(`No me pude conectar. Fijate si tenés internet y probá de nuevo. (${String(e?.code||e?.message||e).slice(0,140)})`)}ocupado=false;vista(true)};
 const crear=n=>{const c=Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>LETRAS_COD[x%LETRAS_COD.length]).join('');return entrarSala(c,n,partida())};
 const salir=async()=>{const p=base()+'jugadores/'+yo+'/c',solo=vivos().length<=1,b='salas/'+cod;soltarTodo();E=null;cod='';entrado=false;memoria('draco:sala','');hash('#'+ID);vista(true);
 try{await red.olvidarCaida(p);await(solo?red.poner(b,null):red.poner(p,false))}catch{}};
