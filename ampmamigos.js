@@ -61,7 +61,7 @@ if(E.fase==='fin'&&!p&&!E.ganadas?.['p'+E.p]&&cargado()){const g=ganadores(),q=E
 const arrancar=()=>cambiar(e=>{if(e.fase!=='espera')return false;const ya=lista(e.ya),l=[];
 // La dificultad crece igual en una partida de 10 que en una de 50
 for(let i=0;i<=e.n;i++)l.push(elegir(i<e.n?Math.round(i/(e.n-1)*27):8,l,ya));
-e.qs=l.map(i=>HECHOS[i]);e.ya=[...ya,...l].slice(-80);e.fase='juego';e.r=1;e.desde=ahora();e.empieza=ahora()+PREVIA+1000;e.hasta=e.empieza+TIEMPO});
+e.qs=l.map(i=>HECHOS[i]);e.ya=[...ya,...l].slice(-300);e.fase='juego';e.r=1;e.desde=ahora();e.empieza=ahora()+PREVIA+1000;e.hasta=e.empieza+TIEMPO});
 const siguiente=()=>{if(!cargado())return;const k=K(),g=punteros(),v=vivos().map(x=>x.u);cambiar(e=>{if(e.fase!=='respuesta'||K(e)!==k)return false;e.desde=ahora();if(e.r<e.n){e.r++;e.fase='juego';e.empieza=ahora()+PREVIA;e.hasta=e.empieza+TIEMPO}
 else if(g.length>1&&g.filter(u=>v.includes(u)).length>1){e.fase='desempate';e.empate=g;e.empieza=ahora()+PREVIA+1500;e.hasta=e.empieza+DESEMPATE}else e.fase='fin'})};
 const otraPartida=()=>{if(!cargado())return;const g=ganadores();cambiar(e=>{if(e.fase!=='fin')return false;if(g.length&&!e.ganadas?.['p'+e.p])(e.ganadas??={})['p'+e.p]=g;e.fase='espera';e.p++;e.r=0;e.qs=null;e.empate=null})};
