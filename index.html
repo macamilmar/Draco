@@ -73,6 +73,8 @@ p{margin:0}button,input,a{font:inherit;color:inherit}
 <div><h2>AM / PM <small style="display:block;font:400 22px/1.2 Almendra,serif">antes de Mirtha, post Mirtha</small></h2><p>¿La birome es de antes o de después de Mirtha Legrand? Hay más de 700 hechos de la historia, y 10 segundos para ubicar cada uno. Tenés tres vidas, o jugá con amigos.</p><a class="boton" id="jugar-am-pm" href="#am-pm">Jugar</a><p class="record" id="record-am-pm"></p></div></section>
 <section class="cap" data-claves="impostor falsus frater mentira mentir palabra palabras secreta espia votar voto amigos multijugador multiplayer online grupo chat argentina lunfardo fiesta"><svg viewBox="0 0 112 112" aria-hidden="true"><rect x="2" y="2" width="108" height="108" fill="#152c57" stroke="#2c1d12" stroke-width="4"/><path d="M9 88Q56 74 103 88V103H9z" fill="#3f8058" stroke="#2c1d12" stroke-width="2"/><g transform="translate(77 74) scale(0.62)" stroke="#2c1d12" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M-32 60C-32 18-22 2 0 0S32 18 32 60z" fill="#7a5a34"/><path d="M-21 8C-27-26-10-42 3-48C15-38 27-24 21 8C12 20-12 20-21 8z" fill="#7a5a34"/><path d="M-13-3C-15-24 15-24 13-3C9 9-9 9-13-3z" fill="#2c1d12"/><g fill="#f2c14a" stroke="none"><circle cx="-5" cy="-6" r="2.4"/><circle cx="5" cy="-6" r="2.4"/></g><path d="M-23 40H23" stroke="#e6b63c" stroke-width="4"/><path d="M5 40l3 14M5 40l-2 12" stroke="#e6b63c"/></g><g transform="translate(64 74) scale(.62)" stroke="#2c1d12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M41 46C58 62 72 48 60 36" fill="none" stroke-width="12"/><path d="M41 46C58 62 72 48 60 36" fill="none" stroke="#d1492e" stroke-width="6"/><path d="M52 40 58 26 67 38z" fill="#d1492e"/></g><rect x="9" y="9" width="94" height="94" fill="none" stroke="#e6b63c" stroke-width="3"/><text x="35" y="78" text-anchor="middle" font-family="Pirata One" font-size="76" fill="#e6b63c" stroke="#2c1d12" stroke-width="6" paint-order="stroke">F</text></svg>
 <div><h2>Falsus Frater <small style="display:block;font:400 22px/1.2 Almendra,serif">El impostor</small></h2><p>Todos reciben la misma palabra, bien argentina, menos uno que disimula. Den pistas, desconfíen y voten. Para jugar con amigos, de 3 a 12.</p><a class="boton" id="jugar-impostor" href="#falsus-amigos">Jugar</a></div></section>
+<section class="cap" data-claves="palabra del dia verbum diei wordle adivinar palabras letras diaria racha argentina lunfardo escribir practica"><svg viewBox="0 0 112 112" aria-hidden="true"><rect x="2" y="2" width="108" height="108" fill="#3f8058" stroke="#2c1d12" stroke-width="4"/><g stroke="#2c1d12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 82C36 74 72 74 100 82V101C72 92 38 92 12 101z" fill="#fdf5df"/><path d="M20 87C32 84 44 83 54 83M20 93C30 90 38 89 46 89" fill="none" stroke="#8a7350"/><path d="M62 88 72 72C72 48 84 26 101 14C104 38 94 60 74 74" fill="#cfe0e4"/><path d="M71 74C78 54 86 38 97 22" fill="none"/></g><rect x="9" y="9" width="94" height="94" fill="none" stroke="#e6b63c" stroke-width="3"/><text x="40" y="74" text-anchor="middle" font-family="Pirata One" font-size="74" fill="#e6b63c" stroke="#2c1d12" stroke-width="6" paint-order="stroke">V</text></svg>
+<div><h2>Verbum Diei <small style="display:block;font:400 22px/1.2 Almendra,serif">La palabra del día</small></h2><p>Una palabra argenta de cinco letras, la misma para todos. Tenés seis intentos y mañana hay otra. ¿Cuántos días seguidos aguantás?</p><a class="boton" id="jugar-verbum-diei" href="#verbum-diei">Jugar</a><p class="record" id="record-verbum-diei"></p></div></section>
 <svg class="margen" viewBox="0 0 330 150" role="img" aria-label="Un caballero montado en un caracol">
 <g stroke="#2c1d12" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M10 138H320" fill="none"/><path d="M60 136C110 132 130 120 190 120C218 120 226 100 230 78C234 62 258 62 260 80C262 112 246 136 210 137z" fill="#e6b63c"/><path d="M238 68 230 44M252 67 260 44" fill="none"/><circle cx="230" cy="42" r="4" fill="#c23a22"/><circle cx="260" cy="42" r="4" fill="#c23a22"/><path d="M250 92q6 4 9-2" fill="none"/>
 <circle cx="140" cy="94" r="40" fill="#1f3f7a"/><path d="M140 94c0-8 12-8 12 2s-22 14-24-2 28-26 38-4-20 42-44 26" fill="none" stroke="#f6e9c9" stroke-width="4"/>
@@ -122,18 +124,19 @@ p{margin:0}button,input,a{font:inherit;color:inherit}
 .tintas{display:flex;flex-wrap:wrap;gap:4px 16px;padding-top:8px;font-size:16px}.tintas:empty{display:none}.tintas i{display:inline-block;width:16px;height:16px;border:2px solid var(--tinta);margin-right:6px;vertical-align:-2px}
 </style>
 
-<script src="paises.js?v=e5832398"></script>
-<script src="mapa.js?v=e5832398"></script>
-<script src="ciudades.js?v=e5832398"></script>
-<script src="provincias.js?v=e5832398"></script>
-<script src="motor.js?v=e5832398"></script>
-<script src="tuttos.js?v=e5832398"></script>
-<script src="ampm.js?v=e5832398"></script>
-<script src="amigos.js?v=e5832398"></script>
-<script src="ampmamigos.js?v=e5832398"></script>
-<script src="impostor.js?v=e5832398"></script>
-<script src="efectos.js?v=e5832398"></script>
-<script src="ambiente.js?v=e5832398"></script>
+<script src="paises.js?v=8803586d"></script>
+<script src="mapa.js?v=8803586d"></script>
+<script src="ciudades.js?v=8803586d"></script>
+<script src="provincias.js?v=8803586d"></script>
+<script src="motor.js?v=8803586d"></script>
+<script src="tuttos.js?v=8803586d"></script>
+<script src="ampm.js?v=8803586d"></script>
+<script src="verbum.js?v=8803586d"></script>
+<script src="amigos.js?v=8803586d"></script>
+<script src="ampmamigos.js?v=8803586d"></script>
+<script src="impostor.js?v=8803586d"></script>
+<script src="efectos.js?v=8803586d"></script>
+<script src="ambiente.js?v=8803586d"></script>
 <script>{
 const $=i=>document.getElementById(i),juegos={},niveles={};
 const alCambiar=id=>e=>{niveles[id]=e.d;document.querySelector('.tapa .mini').dataset.d=Math.max(...Object.values(niveles));
@@ -158,6 +161,7 @@ TITULO:'¿Cuánta Argentina sabés?',INTRO:'600 ciudades de más de 10.000 habit
 TINTAS:regiones.map(([n,c])=>`<span><i style="background:${c}"></i>${n}</span>`).join(''),alCambiar:alCambiar('terra-argentea')});
 
 juegos['am-pm']=crearAmpm({ID:'am-pm',CLAVE:'draco:am-pm',NOMBRE:'AM / PM',AMIGOS:'https://macamilmar.github.io/Draco/',FRASES:frases(0,1,2,3,4,5).reverse().map(f=>f[1]),alCambiar:alCambiar('am-pm')});
+juegos['verbum-diei']=crearVerbum({ID:'verbum-diei',CLAVE:'draco:verbum-diei',NOMBRE:'Verbum Diei',FRASES:frases(0,1,2,3,4,5).reverse().map(f=>f[1]),alCambiar:alCambiar('verbum-diei')});
 juegos['tuttos-fructis']=crearTuttos({ID:'tuttos-fructis',CLAVE:'draco:tuttos-fructis',NOMBRE:'Tuttos Fructis',AMIGOS:'https://macamilmar.github.io/Draco/',FRASES:frases(0,1,2,3,4,5).reverse().map(f=>f[1]),alCambiar:alCambiar('tuttos-fructis')});
 
 // Los datos de Firebase no son secretos: lo que se puede leer y escribir lo deciden las reglas de la base
