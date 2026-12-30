@@ -75,7 +75,7 @@ const entrarSala=async(c,n,nueva)=>{if(ocupado)return;ocupado=true;fallo('');mem
 try{yo=await red.entrar();cod=c;const e=await red.leer(base()+'estado');
 if(nueva){if(e){ocupado=false;return crear(n)}await red.poner(base()+'estado',{juego:'am-pm',fase:'espera',creada:red.TS,p:1,r:0,n:MIN})}
 else if(!e){cod='';ocupado=false;if(memoria('draco:mesa-grupo')===c)memoria('draco:mesa-grupo','');fallo(`No encontré la sala ${c}. Fijate si está bien el código.`);return vista()}
-else if(e.juego!=='am-pm'){cod='';ocupado=false;vista();location.hash='#sala-'+c;return}
+else if(e.juego!=='am-pm'){cod='';ocupado=false;vista();location.hash=rutaSala(e.juego)+c;return}
 const antes=(await red.leer(base()+'jugadores'))?.[yo];await red.poner(base()+'jugadores/'+yo,{n,t:antes?.t||red.TS,c:true,voto:antes?.voto||null});
 memoria('draco:mesa',c);pedido='';entrado=true;if(!R.hidden)hash('#mirtha-'+c);
 soltarTodo();E=null;J={};Ch={};resp={};visto=+memoria('draco:chat-'+c)||0;try{mio=JSON.parse(memoria('draco:mesa-voto'))}catch{mio=null}
